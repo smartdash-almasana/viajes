@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Callejero Viajes · Agencia freelance de turismo en Argentina</title>
+<meta name="description" content="Paquetes a medida por Argentina. Bariloche, Salta, Iguazú, Mendoza, Calafate, Ushuaia. Armamos el viaje a tu medida, sin paquetes prefabricados." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --petrol: #0e3b3b;
+    --petrol-deep: #082424;
+    --terracota: #e0633a;
+    --terracota-soft: #f3a17c;
+    --cream: #f6efe4;
+    --cream-soft: #fbf6ee;
+    --ink: #1a1a1a;
+    --ink-soft: #4a4a4a;
+    --line: #e6dccb;
+    --shadow: 0 18px 40px -20px rgba(14, 59, 59, 0.25);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+  /* ============ NAV ============ */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(246, 239, 228, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 1280px; margin: 0 auto;
+    padding: 18px 28px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Fraunces', serif; font-size: 24px; font-weight: 800;
+    color: var(--petrol);
+  }
+  .logo-mark {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--terracota);
+    display: grid; place-items: center;
+    color: var(--cream);
+    font-family: 'Fraunces', serif; font-style: italic;
+    transform: rotate(-8deg);
+  }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a { font-size: 14px; font-weight: 500; color: var(--ink-soft); transition: color .2s; }
+  .nav-links a:hover { color: var(--terracota); }
+  .nav-cta {
+    background: var(--petrol); color: var(--cream);
+    padding: 10px 18px; border-radius: 100px;
+    font-size: 14px; font-weight: 600;
+    transition: background .2s;
+  }
+  .nav-cta:hover { background: var(--terracota); }
+  @media (max-width: 768px) {
+    .nav-links a:not(.nav-cta) { display: none; }
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    position: relative;
+    padding: 80px 28px 100px;
+    overflow: hidden;
+  }
+  .hero-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.1fr 1fr;
+    gap: 60px; align-items: center;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 600; color: var(--terracota);
+    text-transform: uppercase; letter-spacing: 0.1em;
+    margin-bottom: 24px;
+  }
+  .hero-tag::before {
+    content: ''; width: 32px; height: 1px; background: var(--terracota);
+  }
+  .hero h1 {
+    font-size: clamp(40px, 6vw, 72px);
+    color: var(--petrol);
+    margin-bottom: 24px;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--terracota);
+    position: relative;
+  }
+  .hero h1 em::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 4px;
+    height: 8px; background: var(--terracota-soft); opacity: 0.4; z-index: -1;
+  }
+  .hero p.lead {
+    font-size: 18px; color: var(--ink-soft);
+    max-width: 540px; margin-bottom: 32px;
+  }
+  .hero-stats {
+    display: flex; gap: 32px; margin-top: 40px;
+    padding-top: 32px; border-top: 1px solid var(--line);
+  }
+  .stat-num { font-family: 'Fraunces', serif; font-size: 32px; font-weight: 600; color: var(--petrol); }
+  .stat-lbl { font-size: 13px; color: var(--ink-soft); }
+  .hero-visual {
+    position: relative; height: 580px;
+  }
+  .hero-img {
+    position: absolute; border-radius: 24px; overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .hero-img img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-img.main { width: 70%; height: 75%; top: 0; right: 0; }
+  .hero-img.alt { width: 45%; height: 45%; bottom: 0; left: 0; border: 6px solid var(--cream); }
+  .hero-badge {
+    position: absolute; top: 50%; left: 8%;
+    background: var(--cream); padding: 16px 20px; border-radius: 16px;
+    box-shadow: var(--shadow);
+    transform: translateY(-50%) rotate(-4deg);
+    z-index: 2;
+  }
+  .hero-badge strong { display: block; font-family: 'Fraunces', serif; font-size: 20px; color: var(--petrol); }
+  .hero-badge span { font-size: 12px; color: var(--ink-soft); }
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero-visual { height: 460px; }
+  }
+
+  /* ============ SEARCH ============ */
+  .search-section {
+    background: var(--petrol);
+    padding: 40px 28px;
+    margin-top: -40px;
+    position: relative; z-index: 5;
+  }
+  .search-wrap {
+    max-width: 1280px; margin: 0 auto;
+    background: var(--cream);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.3);
+  }
+  .search-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+  .search-head h2 { font-size: 28px; color: var(--petrol); }
+  .search-head p { font-size: 14px; color: var(--ink-soft); margin-top: 4px; }
+  .search-head .count { color: var(--terracota); font-weight: 600; }
+  .search-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 0.8fr 0.8fr auto;
+    gap: 12px; align-items: end;
+  }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 12px; font-weight: 600; color: var(--petrol); text-transform: uppercase; letter-spacing: 0.05em; }
+  .field input, .field select {
+    background: var(--cream-soft);
+    border: 1.5px solid var(--line);
+    padding: 12px 14px; border-radius: 12px;
+    font-size: 15px; color: var(--ink);
+    font-family: inherit;
+    transition: border-color .2s, background .2s;
+  }
+  .field input:focus, .field select:focus {
+    outline: none; border-color: var(--terracota);
+    background: white;
+  }
+  .search-btn {
+    background: var(--terracota); color: white;
+    padding: 14px 24px; border-radius: 12px;
+    font-weight: 600; font-size: 15px;
+    height: 48px;
+    transition: background .2s, transform .1s;
+    white-space: nowrap;
+  }
+  .search-btn:hover { background: #c8501e; }
+  .search-btn:active { transform: translateY(1px); }
+  .reset-btn {
+    background: transparent; color: var(--ink-soft);
+    font-size: 13px; padding: 8px 12px;
+    text-decoration: underline; text-underline-offset: 4px;
+  }
+  .reset-btn:hover { color: var(--terracota); }
+  @media (max-width: 900px) {
+    .search-grid { grid-template-columns: 1fr 1fr; }
+    .search-btn { grid-column: 1 / -1; }
+  }
+  @media (max-width: 500px) {
+    .search-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ============ CATALOG ============ */
+  .catalog {
+    max-width: 1280px; margin: 0 auto;
+    padding: 80px 28px 40px;
+  }
+  .section-head {
+    display: flex; justify-content: space-between; align-items: end;
+    margin-bottom: 40px; flex-wrap: wrap; gap: 16px;
+  }
+  .section-head h2 { font-size: clamp(32px, 4vw, 48px); color: var(--petrol); max-width: 700px; }
+  .section-head p { color: var(--ink-soft); margin-top: 8px; }
+  .filters-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filter-chip {
+    padding: 8px 16px; border-radius: 100px;
+    background: var(--cream-soft); border: 1.5px solid var(--line);
+    font-size: 13px; font-weight: 500; color: var(--ink-soft);
+    transition: all .2s;
+  }
+  .filter-chip:hover { border-color: var(--terracota); color: var(--terracota); }
+  .filter-chip.active { background: var(--petrol); color: var(--cream); border-color: var(--petrol); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 28px;
+  }
+  .card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform .3s, box-shadow .3s;
+    display: flex; flex-direction: column;
+    border: 1px solid var(--line);
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+  .card-img {
+    position: relative; aspect-ratio: 4/3; overflow: hidden;
+  }
+  .card-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .5s;
+  }
+  .card:hover .card-img img { transform: scale(1.05); }
+  .card-region {
+    position: absolute; top: 14px; left: 14px;
+    background: rgba(246, 239, 228, 0.95);
+    backdrop-filter: blur(8px);
+    padding: 6px 12px; border-radius: 100px;
+    font-size: 12px; font-weight: 600; color: var(--petrol);
+  }
+  .card-fav {
+    position: absolute; top: 14px; right: 14px;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(246, 239, 228, 0.95);
+    display: grid; place-items: center;
+    color: var(--petrol);
+    transition: background .2s, color .2s;
+  }
+  .card-fav:hover, .card-fav.active { background: var(--terracota); color: white; }
+  .card-body { padding: 22px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .card-title { font-size: 22px; color: var(--petrol); }
+  .card-desc { font-size: 14px; color: var(--ink-soft); flex: 1; }
+  .card-meta {
+    display: flex; gap: 16px; font-size: 13px; color: var(--ink-soft);
+    padding: 12px 0; border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .card-meta span { display: flex; align-items: center; gap: 6px; }
+  .card-foot {
+    display: flex; justify-content: space-between; align-items: end;
+    margin-top: auto;
+  }
+  .card-price { display: flex; flex-direction: column; }
+  .price-from { font-size: 11px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.05em; }
+  .price-val { font-family: 'Fraunces', serif; font-size: 28px; color: var(--petrol); font-weight: 600; }
+  .price-val small { font-size: 14px; color: var(--ink-soft); font-family: 'Inter', sans-serif; font-weight: 400; }
+  .card-cta {
+    background: var(--petrol); color: var(--cream);
+    padding: 10px 18px; border-radius: 100px;
+    font-size: 13px; font-weight: 600;
+    transition: background .2s;
+  }
+  .card-cta:hover { background: var(--terracota); }
+  .empty {
+    grid-column: 1 / -1;
+    text-align: center; padding: 60px 20px;
+    color: var(--ink-soft);
+  }
+  .empty h3 { font-size: 24px; color: var(--petrol); margin-bottom: 8px; }
+
+  /* ============ WHY US ============ */
+  .why {
+    background: var(--cream-soft);
+    padding: 100px 28px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .why-inner { max-width: 1280px; margin: 0 auto; }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 40px; margin-top: 60px;
+  }
+  .why-item { display: flex; flex-direction: column; gap: 12px; }
+  .why-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: var(--terracota-soft); color: var(--terracota);
+    display: grid; place-items: center;
+    font-family: 'Fraunces', serif; font-size: 24px; font-weight: 600;
+  }
+  .why-item h3 { font-size: 22px; color: var(--petrol); }
+  .why-item p { font-size: 15px; color: var(--ink-soft); }
+
+  /* ============ TESTIMONIAL ============ */
+  .testi { padding: 100px 28px; }
+  .testi-inner { max-width: 1100px; margin: 0 auto; text-align: center; }
+  .testi-quote {
+    font-family: 'Fraunces', serif; font-size: clamp(24px, 3vw, 36px);
+    color: var(--petrol); line-height: 1.3; font-weight: 400;
+    margin-bottom: 32px;
+  }
+  .testi-quote::before { content: '“'; color: var(--terracota); font-size: 1.4em; }
+  .testi-quote::after { content: '”'; color: var(--terracota); font-size: 1.4em; }
+  .testi-author { font-size: 14px; color: var(--ink-soft); }
+  .testi-author strong { color: var(--petrol); display: block; margin-bottom: 2px; }
+
+  /* ============ FAQ ============ */
+  .faq { background: var(--cream-soft); padding: 100px 28px; }
+  .faq-inner { max-width: 820px; margin: 0 auto; }
+  .faq h2 { text-align: center; font-size: clamp(32px, 4vw, 48px); color: var(--petrol); margin-bottom: 48px; }
+  .faq-item { border-bottom: 1px solid var(--line); padding: 24px 0; }
+  .faq-q {
+    display: flex; justify-content: space-between; align-items: center;
+    width: 100%; text-align: left;
+    font-family: 'Fraunces', serif; font-size: 20px; color: var(--petrol);
+    font-weight: 600;
+  }
+  .faq-q span { transition: transform .3s; font-size: 24px; color: var(--terracota); }
+  .faq-item.open .faq-q span { transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    transition: max-height .3s, margin .3s;
+    color: var(--ink-soft); font-size: 15px;
+  }
+  .faq-item.open .faq-a { max-height: 300px; margin-top: 16px; }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--petrol-deep);
+    color: var(--cream);
+    padding: 60px 28px 30px;
+  }
+  .foot-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px;
+  }
+  .foot-brand p { font-size: 14px; opacity: 0.7; margin-top: 12px; max-width: 320px; }
+  .foot-col h4 { font-family: 'Inter', sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 16px; opacity: 0.6; }
+  .foot-col a { display: block; font-size: 14px; padding: 4px 0; opacity: 0.85; transition: opacity .2s; }
+  .foot-col a:hover { opacity: 1; color: var(--terracota-soft); }
+  .foot-bottom {
+    max-width: 1280px; margin: 40px auto 0;
+    padding-top: 24px; border-top: 1px solid rgba(246,239,228,0.1);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; opacity: 0.6; flex-wrap: wrap; gap: 12px;
+  }
+  @media (max-width: 768px) {
+    .foot-inner { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ============ WHATSAPP FLOTANTE ============ */
+  .wa-float {
+    position: fixed; bottom: 24px; right: 24px;
+    z-index: 100;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .wa-bubble {
+    background: white;
+    padding: 12px 18px; border-radius: 100px 100px 4px 100px;
+    box-shadow: 0 10px 30px -5px rgba(0,0,0,0.2);
+    font-size: 14px; font-weight: 500; color: var(--petrol);
+    animation: bubble-in 0.5s ease 1s both;
+  }
+  .wa-bubble strong { color: var(--terracota); display: block; font-size: 12px; }
+  .wa-btn {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: #25D366;
+    display: grid; place-items: center;
+    color: white;
+    box-shadow: 0 10px 30px -5px rgba(37, 211, 102, 0.5);
+    transition: transform .2s;
+    position: relative;
+  }
+  .wa-btn:hover { transform: scale(1.08); }
+  .wa-btn::before {
+    content: ''; position: absolute; inset: -6px;
+    border-radius: 50%; border: 2px solid #25D366;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0% { transform: scale(0.95); opacity: 0.7; }
+    100% { transform: scale(1.3); opacity: 0; }
+  }
+  @keyframes bubble-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (max-width: 500px) {
+    .wa-bubble { display: none; }
+  }
+
+  /* ============ MODAL ============ */
+  .modal-bg {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(8, 36, 36, 0.7);
+    backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--cream);
+    border-radius: 24px;
+    max-width: 520px; width: 100%;
+    padding: 32px;
+    position: relative;
+    max-height: 90vh; overflow-y: auto;
+  }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--cream-soft);
+    display: grid; place-items: center;
+    font-size: 20px; color: var(--petrol);
+  }
+  .modal h3 { font-size: 28px; color: var(--petrol); margin-bottom: 8px; }
+  .modal p.sub { color: var(--ink-soft); font-size: 14px; margin-bottom: 24px; }
+  .modal .field { margin-bottom: 14px; }
+  .modal .field input, .modal .field select, .modal .field textarea {
+    width: 100%;
+  }
+  .modal textarea { min-height: 80px; resize: vertical; }
+  .modal-submit {
+    width: 100%;
+    background: var(--terracota); color: white;
+    padding: 14px; border-radius: 12px;
+    font-weight: 600; font-size: 15px;
+    margin-top: 8px;
+    transition: background .2s;
+  }
+  .modal-submit:hover { background: #c8501e; }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-mark">Cv</span>
+      Callejero Viajes
+    </a>
+    <div class="nav-links">
+      <a href="#paquetes">Paquetes</a>
+      <a href="#por-que">Por qué nosotros</a>
+      <a href="#faq">Preguntas</a>
+      <a href="#" class="nav-cta" onclick="openModal('general'); return false;">Armá tu viaje</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">Agencia freelance · Buenos Aires</div>
+      <h1>Argentina, <em>al ritmo</em> que vos quieras.</h1>
+      <p class="lead">No vendemos paquetes prefabricados. Armamos viajes a medida, con gente que conoce el país de verdad. Desde un finde en Salta hasta la ruta 40 completa, te lo diseñamos nosotros y te acompañamos en el camino.</p>
+      <a href="#paquetes" class="nav-cta" style="display:inline-block; padding: 14px 28px;">Ver paquetes →</a>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">+480</div>
+          <div class="stat-lbl">viajeros felices</div>
+        </div>
+        <div>
+          <div class="stat-num">9</div>
+          <div class="stat-lbl">provincias recorridas</div>
+        </div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-lbl">a medida</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-badge">
+        <strong>4.9 ★</strong>
+        <span>+120 reseñas en Google</span>
+      </div>
+      <div class="hero-img main">
+        <img src="https://images.unsplash.com/photo-1615551043360-33de8b5f410c?w=800&q=80" alt="Montañas en Patagonia" />
+      </div>
+      <div class="hero-img alt">
+        <img src="https://images.unsplash.com/photo-1589909202802-8f4aadce1849?w=600&q=80" alt="Cataratas del Iguazú" />
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ SEARCH ============ -->
+<section class="search-section">
+  <div class="search-wrap">
+    <div class="search-head">
+      <div>
+        <h2>Buscá tu próxima aventura</h2>
+        <p>Filtrá por destino, fecha, cuántos viajan y cuánto querés gastar.</p>
+      </div>
+      <div>
+        <span class="count" id="resultCount">12 paquetes</span> · <button class="reset-btn" onclick="resetFilters()">Limpiar filtros</button>
+      </div>
+    </div>
+    <div class="search-grid">
+      <div class="field">
+        <label for="destino">Destino</label>
+        <select id="destino">
+          <option value="">Cualquier destino</option>
+          <option value="patagonia">Patagonia</option>
+          <option value="norte">Norte argentino</option>
+          <option value="cuyo">Cuyo (Mendoza)</option>
+          <option value="iguazu">Litoral (Iguazú)</option>
+          <option value="buenosaires">Buenos Aires</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fecha">Fecha de salida</label>
+        <input type="date" id="fecha" />
+      </div>
+      <div class="field">
+        <label for="personas">Personas</label>
+        <select id="personas">
+          <option value="">Cualquiera</option>
+          <option value="1">1 persona</option>
+          <option value="2">2 personas</option>
+          <option value="3-4">3 a 4</option>
+          <option value="5+">5 o más</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="precio">Presupuesto máx.</label>
+        <select id="precio">
+          <option value="">Sin tope</option>
+          <option value="200000">Hasta $200.000</option>
+          <option value="400000">Hasta $400.000</option>
+          <option value="700000">Hasta $700.000</option>
+          <option value="1000000">Hasta $1.000.000</option>
+        </select>
+      </div>
+      <button class="search-btn" onclick="applyFilters()">Buscar</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATALOG ============ -->
+<section class="catalog" id="paquetes">
+  <div class="section-head">
+    <div>
+      <h2>Nuestros paquetes <em style="font-style:italic; color:var(--terracota);">listos para salir</em></h2>
+      <p>Itinerarios base que ajustamos a tu ritmo, presupuesto y ganas. Todo incluye coordinación 24/7.</p>
+    </div>
+    <div class="filters-bar" id="regionChips">
+      <button class="filter-chip active" data-region="">Todos</button>
+      <button class="filter-chip" data-region="patagonia">Patagonia</button>
+      <button class="filter-chip" data-region="norte">Norte</button>
+      <button class="filter-chip" data-region="cuyo">Cuyo</button>
+      <button class="filter-chip" data-region="iguazu">Litoral</button>
+      <button class="filter-chip" data-region="buenosaires">CABA</button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid">
+    <!-- Las cards las inyecta JS -->
+  </div>
+</section>
+
+<!-- ============ WHY US ============ -->
+<section class="why" id="por-que">
+  <div class="why-inner">
+    <div class="section-head" style="margin-bottom: 0;">
+      <div>
+        <h2>Por qué viajar <em style="font-style:italic; color:var(--terracota);">con nosotros</em></h2>
+        <p>Somos freelance, no una cadena. Eso cambia todo.</p>
+      </div>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-icon">①</div>
+        <h3>Diseño a medida real</h3>
+        <p>No hay dos viajes iguales. Te preguntamos qué te gusta, qué no, y armamos un itinerario que tiene tu sello, no el de un catálogo.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">②</div>
+        <h3>Pago en pesos, sin sorpresas</h3>
+        <p>Cotizamos en ARS y te bloqueamos el precio 48hs. Sin USD imaginarios ni "consultar" cuando llegás al checkout.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">③</div>
+        <h3>Acompañamiento 24/7</h3>
+        <p>Te damos un número directo nuestro. Si se te pierde el transfer en Calafate a las 3am, atendemos nosotros, no un call center.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">④</div>
+        <h3>Proveedores chequeados</h3>
+        <p>Cada hostal, restaurante y excursión lo probó alguien del equipo. Si no lo probamos, no lo vendemos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIAL ============ -->
+<section class="testi">
+  <div class="testi-inner">
+    <p class="testi-quote">Hicimos la ruta 40 con ellos y fue la mejor decisión. Nos cambiaron un hotel sobre la marcha porque llovía y tenían uno mejor. Eso no te lo hace una agencia grande.</p>
+    <div class="testi-author">
+      <strong>Camila & Franco</strong>
+      Viaje a Bariloche + El Bolsón · Marzo 2025
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="faq-inner">
+    <h2>Preguntas que nos hacen siempre</h2>
+    <div class="faq-item">
+      <button class="faq-q">¿Cuánto cuesta armar un viaje a medida? <span>+</span></button>
+      <div class="faq-a"><p>El diseño del itinerario es sin cargo: te pasamos una propuesta detallada, ajustamos las veces que haga falta. Sólo nos comprometés el viaje una vez que lo confirmás. No cobramos extras de gestión.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">¿Puedo pagar en cuotas? <span>+</span></button>
+      <div class="faq-a"><p>Sí. Trabajamos con todas las tarjetas y también con transferencia. Seña del 30% para reservar y el resto hasta 30 días antes de viajar. Para vuelos, te pasamos las opciones en pesos o en USD según te convenga.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">¿Qué pasa si tengo que cancelar? <span>+</span></button>
+      <div class="faq-a"><p>La seña se devuelve íntegra hasta 60 días antes del viaje. Después, se aplican las políticas de cada proveedor (hosterías, vuelos, excursiones) que te detallamos por escrito antes de pagar.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">¿Hacen sólo Argentina o salen al exterior? <span>+</span></button>
+      <div class="faq-a"><p>Argentina es nuestro fuerte y donde más podemos ayudarte (conocé los secretos del país, laburamos eso). Pero también armamos salidas a Uruguay, Chile y Brasil. Escribinos y vemos.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">¿Atienden por WhatsApp? <span>+</span></button>
+      <div class="faq-a"><p>Sí, es nuestro canal principal. Te respondemos en horario laboral, y si es urgente durante tu viaje, atendemos 24/7. El botón verde de abajo te lleva directo a nuestro número.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <div class="logo" style="color: var(--cream);">
+        <span class="logo-mark">Cv</span>
+        Callejero Viajes
+      </div>
+      <p>Agencia freelance de turismo registrada en el Registro de Agentes de Viajes de la CNRT. Legajo N° 18.234.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Explorar</h4>
+      <a href="#paquetes">Paquetes</a>
+      <a href="#por-que">Por qué nosotros</a>
+      <a href="#faq">Preguntas</a>
+    </div>
+    <div class="foot-col">
+      <h4>Contacto</h4>
+      <a href="https://wa.me/5491145678900" target="_blank">+54 9 11 4567-8900</a>
+      <a href="mailto:hola@callejero.com.ar">hola@callejero.com.ar</a>
+      <a href="#">Palermo, Buenos Aires</a>
+    </div>
+    <div class="foot-col">
+      <h4>Seguinos</h4>
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#">YouTube</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2025 Callejero Viajes · Hecho con café en Buenos Aires</span>
+    <span>CUIT 30-71234567-8</span>
+  </div>
+</footer>
+
+<!-- ============ WHATSAPP FLOTANTE ============ -->
+<div class="wa-float">
+  <div class="wa-bubble" id="waBubble">
+    <strong>Respondemos en</strong>
+    menos de 10 minutos
+  </div>
+  <a href="#" class="wa-btn" onclick="openWhatsApp(); return false;" aria-label="Contactar por WhatsApp">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </svg>
+  </a>
+</div>
+
+<!-- ============ MODAL ============ -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h3>Armemos tu viaje</h3>
+    <p class="sub">Dejanos los datos y te pasamos una propuesta en menos de 24hs.</p>
+    <form id="tripForm" onsubmit="submitForm(event)">
+      <div class="field">
+        <label>Nombre</label>
+        <input type="text" required placeholder="Cómo te llamás" />
+      </div>
+      <div class="field">
+        <label>WhatsApp</label>
+        <input type="tel" required placeholder="+54 9 11 ..." />
+      </div>
+      <div class="field">
+        <label>Destino que te interesa</label>
+        <input type="text" id="modalDestino" placeholder="Ej: Bariloche, Salta, Mendoza..." />
+      </div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <div class="field">
+          <label>Cuándo querés viajar</label>
+          <input type="month" />
+        </div>
+        <div class="field">
+          <label>Cuántos son</label>
+          <input type="number" min="1" max="20" placeholder="2" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Contanos un poco</label>
+        <textarea placeholder="Qué te gusta, qué te imaginás, presupuesto estimado..."></textarea>
+      </div>
+      <button type="submit" class="modal-submit">Enviar y que te contactemos</button>
+    </form>
+  </div>
+</div>
+
+<script>
+// ============ DATA ============
+const paquetes = [
+  {
+    id: 1, region: 'patagonia', regionLabel: 'Patagonia',
+    title: 'Bariloche & Circuito Chico',
+    desc: '7 días explorando el lago, el cerro, chocolates y cervezas artesanales.',
+    img: 'https://images.unsplash.com/photo-1551085254-e96b210db58a?w=800&q=80',
+    duracion: '7 días', personas: 2, base: 2, salida: '2025-12-15',
+    price: 485000
+  },
+  {
+    id: 2, region: 'patagonia', regionLabel: 'Patagonia',
+    title: 'Calafate & Glaciar Perito Moreno',
+    desc: '5 días con trekking sobre el glaciar y navegación entre témpanos.',
+    img: 'https://images.unsplash.com/photo-1615551043360-33de8b5f410c?w=800&q=80',
+    duracion: '5 días', personas: 2, base: 2, salida: '2025-11-20',
+    price: 620000
+  },
+  {
+    id: 3, region: 'patagonia', regionLabel: 'Patagonia',
+    title: 'Ushuaia, el fin del mundo',
+    desc: '6 días con caminata por el glaciar Martial, navegación del Beagle y Tierra del Fuego.',
+    img: 'https://images.unsplash.com/photo-1531686264889-56fdcabd163f?w=800&q=80',
+    duracion: '6 días', personas: 2, base: 2, salida: '2026-01-10',
+    price: 710000
+  },
+  {
+    id: 4, region: 'patagonia', regionLabel: 'Patagonia',
+    title: 'Villa La Angostura & Ruta 40',
+    desc: '5 días entre bosques, lagos y la mítica ruta 40. Incluye auto y reservas.',
+    img: 'https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=800&q=80',
+    duracion: '5 días', personas: 2, base: 2, salida: '2025-10-25',
+    price: 540000
+  },
+  {
+    id: 5, region: 'norte', regionLabel: 'Norte',
+    title: 'Salta & Cafayate exprés',
+    desc: '4 días recorriendo la Quebrada de las Conchas, Cafayate y Salinas Grandes.',
+    img: 'https://images.unsplash.com/photo-1589909202802-8f4aadce1849?w=800&q=80',
+    duracion: '4 días', personas: 2, base: 2, salida: '2025-09-12',
+    price: 320000
+  },
+  {
+    id: 6, region: 'norte', regionLabel: 'Norte',
+    title: 'Norte completo: Salta + Jujuy',
+    desc: '8 días, Purmamarca, Tilcara, Humahuaca. Salar de Uyuni opcional.',
+    img: 'https://images.unsplash.com/photo-1605640840605-14ac1855827b?w=800&q=80',
+    duracion: '8 días', personas: 4, base: 4, salida: '2025-10-05',
+    price: 690000
+  },
+  {
+    id: 7, region: 'norte', regionLabel: 'Norte',
+    title: 'Tucumán & los Valles Calchaquíes',
+    desc: '5 días, Tafí del Valle, ruinas de Quilmes, Amaicha del Valle.',
+    img: 'https://images.unsplash.com/photo-1571536802807-30451e3955d8?w=800&q=80',
+    duracion: '5 días', personas: 2, base: 2, salida: '2025-11-02',
+    price: 380000
+  },
+  {
+    id: 8, region: 'cuyo', regionLabel: 'Cuyo',
+    title: 'Mendoza, vino & montañas',
+    desc: '6 días con bodegas premium en Luján,骑行 por el Maipú y Aconcagua.',
+    img: 'https://images.unsplash.com/photo-1605654558174-7f1a3e7d8e7c?w=800&q=80',
+    duracion: '6 días', personas: 2, base: 2, salida: '2025-09-20',
+    price: 590000
+  },
+  {
+    id: 9, region: 'cuyo', regionLabel: 'Cuyo',
+    title: 'San Juan & Valle de la Luna',
+    desc: '4 días, Ischigualasto, Difunta Correa y una sanjuanina bien intensa.',
+    img: 'https://images.unsplash.com/photo-1597423498219-04418210827d?w=800&q=80',
+    duracion: '4 días', personas: 2, base: 2, salida: '2025-10-18',
+    price: 350000
+  },
+  {
+    id: 10, region: 'iguazu', regionLabel: 'Litoral',
+    title: 'Cataratas del Iguazú, lado argentino',
+    desc: '4 días con la Garganta del Diablo, paseos en lancha y selva misionera.',
+    img: 'https://images.unsplash.com/photo-1583149577307-d9d4d7e10c4b?w=800&q=80',
+    duracion: '4 días', personas: 2, base: 2, salida: '2025-09-08',
+    price: 420000
+  },
+  {
+    id: 11, region: 'iguazu', regionLabel: 'Litoral',
+    title: 'Iguazú + Esteros del Iberá',
+    desc: '7 días combinando las cataratas con safari fotográfico en los esteros.',
+    img: 'https://images.unsplash.com/photo-1573262586061-fcb2a5716273?w=800&q=80',
+    duracion: '7 días', personas: 2, base: 2, salida: '2025-11-15',
+    price: 680000
+  },
+  {
+    id: 12, region: 'buenosaires', regionLabel: 'CABA',
+    title: 'Buenos Aires, tour porteño',
+    desc: '3 días con Recoleta, San Telmo, tango, fútbol y asado en alguna parrilla top.',
+    img: 'https://images.unsplash.com/photo-1589909202802-8f4aadce1849?w=800&q=80',
+    duracion: '3 días', personas: 2, base: 2, salida: '2025-08-30',
+    price: 195000
+  }
+];
+
+let currentRegion = '';
+
+function formatPrice(n) {
+  return '$' + n.toLocaleString('es-AR');
+}
+
+function renderCard(p) {
+  return `
+    <article class="card" data-region="${p.region}" data-price="${p.price}" data-personas="${p.personas}" data-salida="${p.salida}">
+      <div class="card-img">
+        <span class="card-region">${p.regionLabel}</span>
+        <button class="card-fav" aria-label="Favorito">♡</button>
+        <img src="${p.img}" alt="${p.title}" loading="lazy" />
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">${p.title}</h3>
+        <p class="card-desc">${p.desc}</p>
+        <div class="card-meta">
+          <span>🕐 ${p.duracion}</span>
+          <span>👥 Base ${p.base} pers.</span>
+          <span>📅 ${new Date(p.salida).toLocaleDateString('es-AR', { day: '2-digit', month: 'short' })}</span>
+        </div>
+        <div class="card-foot">
+          <div class="card-price">
+            <span class="price-from">Desde</span>
+            <span class="price-val">${formatPrice(p.price)} <small>por persona</small></span>
+          </div>
+          <a href="#" class="card-cta" onclick='openModal(${JSON.stringify(p)}); return false;'>Lo quiero</a>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderGrid(list) {
+  const grid = document.getElementById('grid');
+  if (list.length === 0) {
+    grid.innerHTML = `
+      <div class="empty">
+        <h3>No encontramos paquetes con esos filtros</h3>
+        <p>Probá ampliar el rango de fechas o presupuesto, o escribinos por WhatsApp y te armamos algo a medida.</p>
+      </div>`;
+  } else {
+    grid.innerHTML = list.map(renderCard).join('');
+  }
+  document.getElementById('resultCount').textContent = list.length + (list.length === 1 ? ' paquete' : ' paquetes');
+}
+
+// Filtros iniciales
+renderGrid(paquetes);
+
+// ============ FILTROS ============
+document.getElementById('regionChips').addEventListener('click', e => {
+  if (!e.target.matches('.filter-chip')) return;
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  e.target.classList.add('active');
+  currentRegion = e.target.dataset.region;
+  document.getElementById('destino').value = currentRegion;
+  applyFilters();
+});
+
+function applyFilters() {
+  const destino = document.getElementById('destino').value;
+  const fecha = document.getElementById('fecha').value;
+  const personas = document.getElementById('personas').value;
+  const precio = document.getElementById('precio').value;
+  currentRegion = destino || currentRegion;
+
+  let filtered = paquetes.filter(p => {
+    if (currentRegion && p.region !== currentRegion) return false;
+    if (precio && p.price > parseInt(precio)) return false;
+    if (fecha && new Date(p.salida) < new Date(fecha)) return false;
+    if (personas) {
+      if (personas === '1' && p.base > 1) return false;
+      if (personas === '2' && p.base > 2) return false;
+      if (personas === '3-4' && (p.base < 3 || p.base > 4)) return false;
+      if (personas === '5+' && p.base < 5) return false;
+    }
+    return true;
+  });
+
+  renderGrid(filtered);
+  document.getElementById('paquetes').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function resetFilters() {
+  document.getElementById('destino').value = '';
+  document.getElementById('fecha').value = '';
+  document.getElementById('personas').value = '';
+  document.getElementById('precio').value = '';
+  currentRegion = '';
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  document.querySelector('.filter-chip[data-region=""]').classList.add('active');
+  renderGrid(paquetes);
+}
+
+// ============ MODAL ============
+function openModal(pkg) {
+  document.getElementById('modalBg').classList.add('open');
+  if (pkg && pkg.title) {
+    document.getElementById('modalDestino').value = pkg.title;
+  }
+}
+function closeModal() {
+  document.getElementById('modalBg').classList.remove('open');
+}
+document.getElementById('modalBg').addEventListener('click', e => {
+  if (e.target.id === 'modalBg') closeModal();
+});
+
+function submitForm(e) {
+  e.preventDefault();
+  const dest = document.getElementById('modalDestino').value || 'un viaje a medida';
+  const msg = encodeURIComponent(`¡Hola Callejero! Me interesa ${dest}. Vi su web y quiero que me armen una propuesta.`);
+  window.open(`https://wa.me/5491145678900?text=${msg}`, '_blank');
+  closeModal();
+}
+
+// ============ WHATSAPP ============
+function openWhatsApp() {
+  const msg = encodeURIComponent('¡Hola Callejero! Quiero info sobre un viaje a Argentina.');
+  window.open(`https://wa.me/5491145678900?text=${msg}`, '_blank');
+}
+
+// ============ FAQ ============
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    q.parentElement.classList.toggle('open');
+  });
+});
+
+// ============ FAVORITOS ============
+document.addEventListener('click', e => {
+  if (e.target.closest('.card-fav')) {
+    e.target.closest('.card-fav').classList.toggle('active');
+    e.target.closest('.card-fav').textContent = e.target.closest('.card-fav').classList.contains('active') ? '♥' : '♡';
+  }
+});
+</script>
+</body>
+</html>

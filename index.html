@@ -1,937 +1,427 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Liliana Viajes — Descubrí Argentina</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.7/dist/iconify-icon.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    body { font-family: 'Inter', sans-serif; background: #050505; color: #fff; margin: 0; overflow-x: hidden; }
-    ::selection { background: #7f1d1d; color: #fff; }
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #050505; }
-    ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #555; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liliana Viajes - Agencia de Turismo 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Reinicio y Variables */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        :root {
+            --primary: #ff7e00;
+            --dark: #1a1a1a;
+            --gray: #f4f4f4;
+            --text: #555;
+        }
+        html { scroll-behavior: smooth; }
 
-    @keyframes reveal {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes float {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-12px); }
-    }
-    @keyframes spin-slow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    @keyframes scan-vertical {
-      0% { top: 0%; opacity: 0; }
-      10% { opacity: 1; }
-      90% { opacity: 1; }
-      100% { top: 100%; opacity: 0; }
-    }
-    @keyframes marquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    @keyframes card-enter {
-      from { opacity: 0; transform: scale(0.95) translateY(15px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
+        /* Header */
+        header { position: absolute; top: 0; left: 0; width: 100%; padding: 30px 50px; display: flex; justify-content: space-between; align-items: center; z-index: 10; }
+        .logo { font-size: 34px; font-weight: 800; color: white; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); display: flex; align-items: center; gap: 10px; }
+        
+        /* Hero */
+        .hero { position: relative; min-height: 90vh; background-image: url('https://images.pexels.com/photos/16158810/pexels-photo-16158810.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1'); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: center; padding: 0 50px; color: white; }
+        .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(90deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.2) 100%); }
+        .hero-content { position: relative; z-index: 5; max-width: 800px; }
+        .year-badge { background: var(--primary); color: white; padding: 8px 20px; border-radius: 30px; font-weight: 600; display: inline-block; margin-bottom: 20px; font-size: 18px; box-shadow: 0 4px 15px rgba(255, 126, 0, 0.4); }
+        .hero-text { font-size: 48px; line-height: 1.2; font-weight: 800; text-shadow: 2px 2px 10px rgba(0,0,0,0.7); margin-bottom: 35px; }
+        .hero-text span { color: var(--primary); }
+        .btn { display: inline-block; padding: 15px 35px; font-size: 20px; font-weight: 600; text-decoration: none; border-radius: 50px; transition: all 0.3s ease; cursor: pointer; border: none; }
+        .btn-primary { background: var(--primary); color: white; box-shadow: 0 5px 20px rgba(0,0,0,0.3); }
+        .btn-primary:hover { transform: translateY(-3px); background: #e67100; }
+        .location-tag { position: absolute; bottom: 130px; right: 50px; background: rgba(255, 255, 255, 0.9); color: var(--dark); padding: 10px 20px; border-radius: 12px; font-size: 16px; font-weight: 600; z-index: 5; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
 
-    .anim-reveal { opacity: 0; animation: reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-    .delay-1 { animation-delay: 0.1s; }
-    .delay-2 { animation-delay: 0.2s; }
-    .delay-3 { animation-delay: 0.3s; }
-    .delay-4 { animation-delay: 0.4s; }
-    .delay-5 { animation-delay: 0.5s; }
-    .delay-6 { animation-delay: 0.6s; }
-    .delay-7 { animation-delay: 0.7s; }
+        /* Ticker */
+        .ticker { background: var(--dark); color: white; padding: 18px 0; overflow: hidden; position: relative; z-index: 5; }
+        .ticker-content { display: flex; white-space: nowrap; animation: scroll 30s linear infinite; font-size: 20px; font-weight: 600; letter-spacing: 2px; }
+        .ticker-content span { margin: 0 40px; color: var(--primary); }
+        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-    .hero-bg { background: linear-gradient(135deg, rgba(5,5,5,0.2) 0%, rgba(5,5,5,0.5) 50%, rgba(5,5,5,0.85) 100%); }
-    .text-gradient {
-      background: linear-gradient(to bottom right, #ef4444, #991b1b);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-    }
-    .btn-fill { position: relative; overflow: hidden; z-index: 1; }
-    .btn-fill::before {
-      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-      background: #ef4444; transform: translateY(100%);
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); z-index: -1;
-    }
-    .btn-fill:hover::before { transform: translateY(0); }
-    .btn-fill:hover { color: #fff; border-color: #ef4444; }
+        /* Secciones Generales */
+        .section { padding: 80px 50px; text-align: center; }
+        .section-light { background: white; }
+        .section-gray { background: var(--gray); }
+        .section-title { font-size: 40px; color: var(--dark); margin-bottom: 10px; font-weight: 800; text-transform: uppercase; }
+        .section-subtitle { font-size: 18px; color: var(--text); margin-bottom: 50px; max-width: 600px; margin-left: auto; margin-right: auto; }
 
-    .dest-card {
-      transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    }
-    .dest-card:hover { transform: translateY(-6px); }
-    .dest-card:hover .dest-img { transform: scale(1.08); }
-    .dest-card:hover .dest-overlay { opacity: 1; }
-    .dest-card:hover .dest-cta { opacity: 1; transform: translateY(0); }
-    .dest-img { transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
-    .dest-overlay { opacity: 0; transition: opacity 0.5s ease; }
-    .dest-cta { opacity: 0; transform: translateY(8px); transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        /* === MÓDULO COTIZADOR === */
+        .cotizador-section { padding: 60px 50px; background: var(--gray); }
+        .cotizador-container { max-width: 1200px; margin: -120px auto 0; background: white; padding: 40px; border-radius: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.1); position: relative; z-index: 20; border-top: 6px solid var(--primary); }
+        .cotizador-title { text-align: center; font-size: 24px; font-weight: 700; margin-bottom: 30px; color: var(--dark); }
+        .cotizador-form { display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 20px; align-items: end; }
+        .form-group { text-align: left; }
+        .form-group label { display: block; font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 8px; text-transform: uppercase; }
+        .form-control { width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; font-family: 'Montserrat', sans-serif; background: #fafafa; transition: border 0.3s; }
+        .form-control:focus { outline: none; border-color: var(--primary); background: white; }
+        .btn-cotizar { height: 50px; padding: 0 30px; background: var(--primary); color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; transition: background 0.3s; text-transform: uppercase; }
+        .btn-cotizar:hover { background: #e67100; }
 
-    .filter-btn {
-      transition: all 0.3s ease;
-    }
-    .filter-btn.active {
-      background: #ef4444;
-      color: #fff;
-      border-color: #ef4444;
-    }
-    .filter-btn:not(.active):hover {
-      border-color: rgba(239,68,68,0.4);
-      color: #fff;
-    }
+        /* Filtros */
+        .filtros { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-bottom: 50px; }
+        .filtro-btn { padding: 10px 25px; border: 2px solid #ddd; background: white; color: var(--text); font-weight: 600; border-radius: 30px; cursor: pointer; transition: all 0.3s ease; font-size: 14px; }
+        .filtro-btn:hover, .filtro-btn.active { background: var(--dark); color: white; border-color: var(--dark); transform: translateY(-2px); }
 
-    .catalog-card {
-      animation: card-enter 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      opacity: 0;
-    }
-    .catalog-card.hiding {
-      animation: card-enter 0.3s cubic-bezier(0.16, 1, 0.3, 1) reverse forwards;
-    }
+        /* Grid Catálogo */
+        .grid-destinos { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; text-align: left; border: 1px solid #eee; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+        .card-img-container { position: relative; height: 220px; overflow: hidden; }
+        .card-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .card:hover .card-img { transform: scale(1.05); }
+        .card-badge { position: absolute; top: 15px; left: 15px; background: var(--primary); color: white; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; text-transform: uppercase; }
+        .card-body { padding: 25px; }
+        .card-duration { font-size: 14px; color: var(--primary); font-weight: 700; margin-bottom: 5px; display: flex; align-items: center; gap: 5px; }
+        .card-title { font-size: 22px; font-weight: 700; margin-bottom: 10px; color: var(--dark); }
+        .card-text { font-size: 15px; color: var(--text); margin-bottom: 20px; line-height: 1.5; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+        .card-footer { display: flex; justify-content: space-between; align-items: center; }
+        .card-price { font-size: 24px; font-weight: 800; color: var(--dark); }
+        .card-price small { font-size: 13px; color: #999; font-weight: 400; display: block; }
+        .card-btn { background: var(--dark); color: white; padding: 10px 20px; border-radius: 25px; text-decoration: none; font-size: 14px; font-weight: 600; transition: background 0.3s; }
+        .card-btn:hover { background: var(--primary); }
 
-    .service-card { transition: all 0.4s ease; }
-    .service-card:hover { border-color: rgba(239,68,68,0.3); background: rgba(239,68,68,0.03); }
-    .service-card:hover .service-icon { color: #ef4444; transform: scale(1.1); }
-    .service-icon { transition: all 0.3s ease; }
+        /* Ventajas */
+        .ventajas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; max-width: 1000px; margin: 0 auto; }
+        .ventaja-item { text-align: center; padding: 20px; }
+        .ventaja-icon { font-size: 40px; margin-bottom: 20px; color: var(--primary); background: #fff3e6; width: 80px; height: 80px; line-height: 80px; border-radius: 50%; display: inline-block; }
+        .ventaja-title { font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--dark); }
+        .ventaja-text { font-size: 15px; color: var(--text); line-height: 1.5; }
 
-    .testimonial-card { transition: all 0.4s ease; }
-    .testimonial-card:hover { border-color: rgba(239,68,68,0.25); transform: translateY(-4px); }
+        /* Testimonios */
+        .testimonios-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1000px; margin: 0 auto; }
+        .testimonio-card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); text-align: left; position: relative; }
+        .testimonio-card::before { content: "❝"; font-size: 50px; color: #ddd; position: absolute; top: 10px; right: 20px; line-height: 1; }
+        .testimonio-stars { color: var(--primary); margin-bottom: 15px; font-size: 18px; }
+        .testimonio-text { font-size: 15px; color: var(--text); line-height: 1.6; margin-bottom: 20px; font-style: italic; }
+        .testimonio-author { display: flex; align-items: center; gap: 15px; }
+        .author-avatar { width: 45px; height: 45px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; }
+        .author-name { font-weight: 700; color: var(--dark); font-size: 15px; }
+        .author-trip { font-size: 13px; color: #999; }
 
-    .nav-link { position: relative; }
-    .nav-link::after {
-      content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px;
-      background: #ef4444; transition: width 0.3s ease;
-    }
-    .nav-link:hover::after { width: 100%; }
+        /* FAQ */
+        .faq-container { max-width: 800px; margin: 0 auto; text-align: left; }
+        .faq-item { border-bottom: 1px solid #ddd; margin-bottom: 15px; }
+        .faq-question { display: flex; justify-content: space-between; align-items: center; cursor: pointer; padding: 20px 0; font-size: 18px; font-weight: 600; color: var(--dark); }
+        .faq-question i { transition: transform 0.3s ease; color: var(--primary); }
+        .faq-item.active .faq-question i { transform: rotate(180deg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; color: var(--text); font-size: 16px; line-height: 1.6; }
+        .faq-item.active .faq-answer { max-height: 200px; padding-bottom: 20px; }
 
-    .marquee-track { animation: marquee 35s linear infinite; }
-    .marquee-track:hover { animation-play-state: paused; }
+        /* Footer */
+        footer { background: var(--dark); color: white; padding: 50px 50px 20px; text-align: center; }
+        .footer-logo { font-size: 28px; font-weight: 800; margin-bottom: 20px; }
+        .footer-contact { margin-bottom: 30px; color: #ccc; line-height: 1.8; }
+        .footer-copy { border-top: 1px solid #333; padding-top: 20px; color: #666; font-size: 14px; }
 
-    .scan-line { animation: scan-vertical 8s ease-in-out infinite; }
+        /* WhatsApp Flotante */
+        .whatsapp-float { position: fixed; bottom: 30px; right: 30px; background-color: #25d366; color: white; width: 65px; height: 65px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; text-decoration: none; box-shadow: 0 5px 20px rgba(0,0,0,0.3); z-index: 100; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); } 70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); } 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
 
-    .scroll-hidden { opacity: 0; transform: translateY(30px); }
-    .scroll-visible { opacity: 1; transform: translateY(0); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        /* Animaciones Scroll */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 1s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
 
-    .mobile-menu { transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
-    .mobile-menu.open { transform: translateX(0); }
-
-    .glow-red { box-shadow: 0 0 60px rgba(239,68,68,0.15), 0 0 120px rgba(239,68,68,0.05); }
-    .stat-number { font-variant-numeric: tabular-nums; }
-
-    .no-results { animation: reveal 0.5s ease forwards; }
-
-    .price-tag {
-      background: linear-gradient(135deg, rgba(239,68,68,0.9), rgba(153,27,27,0.9));
-      backdrop-filter: blur(8px);
-    }
-  </style>
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-text { font-size: 32px; }
+            .section { padding: 50px 20px; }
+            .location-tag { bottom: auto; top: 100px; right: 20px; font-size: 14px; }
+            header { padding: 20px; }
+            .cotizador-form { grid-template-columns: 1fr; }
+            .cotizador-container { margin: 20px auto; padding: 20px; }
+        }
+    </style>
 </head>
 <body>
 
-  <canvas id="particles" class="fixed inset-0 z-0 pointer-events-none"></canvas>
+    <!-- Header -->
+    <header>
+        <div class="logo">✈️ Liliana Viajes</div>
+    </header>
 
-  <!-- NAVIGATION -->
-  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500" style="backdrop-filter: blur(12px); background: rgba(5,5,5,0.6);">
-    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5 group">
-        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-red-500 to-red-700 flex items-center justify-center shadow-lg shadow-red-900/30">
-          <iconify-icon icon="lucide:plane" class="text-white text-sm"></iconify-icon>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="location-tag">📍 Lago Fontana, Chubut</div>
+        <div class="hero-content">
+            <span class="year-badge">✨ Viajes 2026</span>
+            <h1 class="hero-text">Del Norte a la Patagonia, destinos por descubrir, historias por vivir. <span>¡Comenzá a armar tus valijas!</span></h1>
+            <a href="#cotizador" class="btn btn-primary">💰 Solicitar Cotización</a>
         </div>
-        <span class="text-base font-semibold tracking-tight">Liliana <span class="text-red-500">Viajes</span></span>
-      </a>
-      <div class="hidden md:flex items-center gap-8">
-        <a href="#destinos" class="nav-link text-sm font-medium text-neutral-400 hover:text-white transition-colors duration-300">Destinos</a>
-        <a href="#servicios" class="nav-link text-sm font-medium text-neutral-400 hover:text-white transition-colors duration-300">Servicios</a>
-        <a href="#experiencias" class="nav-link text-sm font-medium text-neutral-400 hover:text-white transition-colors duration-300">Experiencias</a>
-        <a href="#nosotros" class="nav-link text-sm font-medium text-neutral-400 hover:text-white transition-colors duration-300">Nosotros</a>
-        <a href="#contacto" class="btn-fill inline-flex items-center gap-2 px-5 py-2 border border-white/10 rounded-full text-xs font-semibold uppercase tracking-widest text-white transition-all duration-300">
-          Reservar
-          <iconify-icon icon="lucide:arrow-right" class="text-xs"></iconify-icon>
-        </a>
-      </div>
-      <button id="menuBtn" class="md:hidden w-10 h-10 flex items-center justify-center rounded-lg border border-white/10 hover:border-white/20 transition-colors">
-        <iconify-icon icon="lucide:menu" class="text-lg"></iconify-icon>
-      </button>
-    </div>
-  </nav>
+    </section>
 
-  <!-- MOBILE MENU -->
-  <div id="mobileMenu" class="mobile-menu fixed inset-0 z-[60] bg-[#050505]/98 flex flex-col" style="backdrop-filter: blur(20px);">
-    <div class="flex items-center justify-between px-6 h-16">
-      <span class="text-base font-semibold">Liliana <span class="text-red-500">Viajes</span></span>
-      <button id="closeMenu" class="w-10 h-10 flex items-center justify-center rounded-lg border border-white/10">
-        <iconify-icon icon="lucide:x" class="text-lg"></iconify-icon>
-      </button>
-    </div>
-    <div class="flex-1 flex flex-col items-center justify-center gap-8">
-      <a href="#destinos" class="mobile-link text-3xl font-semibold tracking-tight hover:text-red-500 transition-colors">Destinos</a>
-      <a href="#servicios" class="mobile-link text-3xl font-semibold tracking-tight hover:text-red-500 transition-colors">Servicios</a>
-      <a href="#experiencias" class="mobile-link text-3xl font-semibold tracking-tight hover:text-red-500 transition-colors">Experiencias</a>
-      <a href="#nosotros" class="mobile-link text-3xl font-semibold tracking-tight hover:text-red-500 transition-colors">Nosotros</a>
-      <a href="#contacto" class="mt-4 btn-fill inline-flex items-center gap-2 px-8 py-3.5 border border-white/10 rounded-full text-sm font-semibold uppercase tracking-widest text-white">Reservar ahora</a>
-    </div>
-  </div>
-
-  <!-- HERO -->
-  <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
-    <div class="absolute inset-0">
-      <img src="https://picsum.photos/seed/patagonia-mountains-lake/1920/1080.jpg" alt="Patagonia Argentina" class="w-full h-full object-cover" />
-      <div class="hero-bg absolute inset-0"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-[#050505]/60"></div>
-    </div>
-    <div class="absolute top-1/4 left-10 w-72 h-72 bg-red-500/5 rounded-full" style="filter: blur(120px);"></div>
-    <div class="absolute bottom-1/4 right-10 w-96 h-96 bg-blue-500/3 rounded-full" style="filter: blur(150px);"></div>
-    <div class="scan-line absolute left-0 right-0 h-px bg-gradient-to-r from-transparent via-red-500/40 to-transparent pointer-events-none"></div>
-
-    <div class="relative z-10 max-w-7xl mx-auto px-6 text-center pt-20">
-      <div class="anim-reveal inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-red-500/20 bg-red-500/5 mb-8">
-        <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
-        <span class="text-xs font-medium tracking-[0.2em] uppercase text-red-400">Temporada 2025</span>
-      </div>
-      <h1 class="anim-reveal delay-1 text-5xl md:text-7xl lg:text-8xl font-semibold tracking-tighter leading-[1.05] mb-6">
-        Descubrí<br /><span class="text-gradient">Argentina</span>
-      </h1>
-      <p class="anim-reveal delay-2 text-base md:text-lg font-light text-neutral-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-        De la Patagonia al Norte, de las Cataratas a los valles vitivinícolas. Diseñamos tu viaje ideal por los destinos más impresionantes del país.
-      </p>
-      <div class="anim-reveal delay-3 flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="#destinos" class="btn-fill group inline-flex items-center gap-3 px-8 py-4 border border-white/10 rounded-full text-xs font-semibold uppercase tracking-[0.15em] text-white transition-all duration-300">
-          Ver catálogo
-          <iconify-icon icon="lucide:arrow-right" class="text-sm transition-transform duration-300 group-hover:translate-x-1"></iconify-icon>
-        </a>
-        <a href="#contacto" class="group inline-flex items-center gap-3 px-8 py-4 rounded-full text-xs font-semibold uppercase tracking-[0.15em] text-neutral-400 hover:text-white transition-all duration-300">
-          <iconify-icon icon="lucide:phone" class="text-base text-red-500"></iconify-icon>
-          Consultanos
-        </a>
-      </div>
-      <div class="anim-reveal delay-5 mt-20 flex flex-wrap items-center justify-center gap-10 md:gap-16">
-        <div class="text-center">
-          <div class="stat-number text-3xl md:text-4xl font-semibold tracking-tight">8K+</div>
-          <div class="text-xs text-neutral-500 mt-1 uppercase tracking-widest">Viajeros</div>
+    <!-- Ticker -->
+    <div class="ticker">
+        <div class="ticker-content">
+            <span>BUE</span> • <span>BRASIL</span> • <span>CORDOBA</span> • <span>MENDOZA</span> • <span>IGUAZÚ</span> • <span>SAN LUIS</span> • <span>BARILOCHE</span> • <span>CALAFATE</span> • <span>SALTA</span> • <span>ENTRE RÍOS</span> • 
+            <span>BUE</span> • <span>BRASIL</span> • <span>CORDOBA</span> • <span>MENDOZA</span> • <span>IGUAZÚ</span> • <span>SAN LUIS</span> • <span>BARILOCHE</span> • <span>CALAFATE</span> • <span>SALTA</span> • <span>ENTRE RÍOS</span> • 
         </div>
-        <div class="w-px h-10 bg-white/10 hidden md:block"></div>
-        <div class="text-center">
-          <div class="stat-number text-3xl md:text-4xl font-semibold tracking-tight">24</div>
-          <div class="text-xs text-neutral-500 mt-1 uppercase tracking-widest">Destinos ARG</div>
-        </div>
-        <div class="w-px h-10 bg-white/10 hidden md:block"></div>
-        <div class="text-center">
-          <div class="stat-number text-3xl md:text-4xl font-semibold tracking-tight">12</div>
-          <div class="text-xs text-neutral-500 mt-1 uppercase tracking-widest">Años</div>
-        </div>
-        <div class="w-px h-10 bg-white/10 hidden md:block"></div>
-        <div class="text-center">
-          <div class="stat-number text-3xl md:text-4xl font-semibold tracking-tight">4.9</div>
-          <div class="text-xs text-neutral-500 mt-1 uppercase tracking-widest">Valoración</div>
-        </div>
-      </div>
     </div>
-    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 anim-reveal delay-7 flex flex-col items-center gap-2">
-      <span class="text-[10px] uppercase tracking-[0.2em] text-neutral-600">Scroll</span>
-      <div class="w-5 h-8 rounded-full border border-white/10 flex items-start justify-center p-1.5">
-        <div class="w-0.5 h-2 bg-red-500 rounded-full animate-bounce"></div>
-      </div>
-    </div>
-  </section>
 
-  <!-- MARQUEE -->
-  <div class="relative py-6 border-y border-white/5 overflow-hidden">
-    <div class="flex whitespace-nowrap marquee-track" style="width: max-content;">
-      <span class="mx-8 text-sm font-medium text-neutral-600 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:map-pin" class="text-red-500/40"></iconify-icon> Bariloche</span>
-      <span class="mx-8 text-sm font-medium text-neutral-600 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:map-pin" class="text-red-500/40"></iconify-icon> Iguazú</span>
-      <span class="mx-8 text-sm font-medium text-neutral-600 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:map-pin" class="text-red-500/40"></iconify-icon> Mendoza</span>
-      <span class="mx-8 text-sm font-medium text-neutral-600 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:map-pin" class="text-red-500/40"></iconify-icon> Calafate</span>
-      <span class="mx-8 text-sm font-medium text-neutral-600 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:map-pin" class="text-red-500/40"></iconify-icon> Ushuaia</span>
-      <span class="mx-8 text-sm font-medium text-neutral-600 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:map-pin" class="text-red-500/40"></iconify-icon> Salta</span>
-      <span class="mx-8 text-sm font-medium text-neutral-600 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:map-pin" class="text-red-500/40"></iconify-icon> Buenos Aires</span>
-      <span class="mx-8 text-sm font-medium text-neutral-600 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:map-pin" class="text-red-500/40"></iconify-icon> Córdoba</span>
-      <span class="mx-8 text-sm font-medium text-neutral-600 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:map-pin" class="text-red-500/40"></iconify-icon> El Chaltén</span>
-      <span class="mx-8 text-sm font-medium text-neutral-600 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:map-pin" class="text-red-500/40"></iconify-icon> Quebrada</span>
-      <!-- duplicado -->
-      <span class="mx-8 text-sm font-medium text-neutral-600 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:map-pin" class="text-red-500/40"></iconify-icon> Bariloche</span>
-      <span class="mx-8 text-sm font-medium text-neutral-600 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:map-pin" class="text-red-500/40"></iconify-icon> Iguazú</span>
-      <span class="mx-8 text-sm font-medium text-neutral-600 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:map-pin" class="text-red-500/40"></iconify-icon> Mendoza</span>
-      <span class="mx-8 text-sm font-medium text-neutral-600 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:map-pin" class="text-red-500/40"></iconify-icon> Calafate</span>
-      <span class="mx-8 text-sm font-medium text-neutral-600 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:map-pin" class="text-red-500/40"></iconify-icon> Ushuaia</span>
-      <span class="mx-8 text-sm font-medium text-neutral-600 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:map-pin" class="text-red-500/40"></iconify-icon> Salta</span>
-      <span class="mx-8 text-sm font-medium text-neutral-600 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:map-pin" class="text-red-500/40"></iconify-icon> Buenos Aires</span>
-      <span class="mx-8 text-sm font-medium text-neutral-600 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:map-pin" class="text-red-500/40"></iconify-icon> Córdoba</span>
-      <span class="mx-8 text-sm font-medium text-neutral-600 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:map-pin" class="text-red-500/40"></iconify-icon> El Chaltén</span>
-      <span class="mx-8 text-sm font-medium text-neutral-600 uppercase tracking-widest flex items-center gap-3"><iconify-icon icon="lucide:map-pin" class="text-red-500/40"></iconify-icon> Quebrada</span>
-    </div>
-  </div>
-
-  <!-- CATÁLOGO DE DESTINOS CON FILTROS -->
-  <section id="destinos" class="relative py-24 md:py-32">
-    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-red-500/3 rounded-full" style="filter: blur(150px);"></div>
-
-    <div class="max-w-7xl mx-auto px-6 relative z-10">
-      <div class="scroll-hidden text-center mb-10">
-        <span class="text-xs font-medium tracking-[0.2em] uppercase text-red-500 mb-3 block">Catálogo 2025</span>
-        <h2 class="text-3xl md:text-5xl font-semibold tracking-tight mb-4">
-          Destinos por <span class="text-gradient">región</span>
-        </h2>
-        <p class="text-sm text-neutral-400 font-light max-w-lg mx-auto leading-relaxed">
-          Explorá nuestro catálogo completo. Filtrá por región y encontrá el destino perfecto para tu próximo viaje.
-        </p>
-      </div>
-
-      <!-- FILTROS -->
-      <div class="scroll-hidden flex flex-wrap items-center justify-center gap-2.5 mb-12">
-        <button class="filter-btn active px-5 py-2.5 rounded-full border border-white/10 text-xs font-semibold uppercase tracking-widest text-neutral-400 transition-all duration-300" data-filter="todos">
-          <iconify-icon icon="lucide:globe" class="text-xs mr-1.5 align-[-2px]"></iconify-icon>Todos
-        </button>
-        <button class="filter-btn px-5 py-2.5 rounded-full border border-white/10 text-xs font-semibold uppercase tracking-widest text-neutral-400 transition-all duration-300" data-filter="patagonia">
-          <iconify-icon icon="lucide:mountain-snow" class="text-xs mr-1.5 align-[-2px]"></iconify-icon>Patagonia
-        </button>
-        <button class="filter-btn px-5 py-2.5 rounded-full border border-white/10 text-xs font-semibold uppercase tracking-widest text-neutral-400 transition-all duration-300" data-filter="norte">
-          <iconify-icon icon="lucide:sun" class="text-xs mr-1.5 align-[-2px]"></iconify-icon>Norte
-        </button>
-        <button class="filter-btn px-5 py-2.5 rounded-full border border-white/10 text-xs font-semibold uppercase tracking-widest text-neutral-400 transition-all duration-300" data-filter="cuyo">
-          <iconify-icon icon="lucide:grape" class="text-xs mr-1.5 align-[-2px]"></iconify-icon>Cuyo
-        </button>
-        <button class="filter-btn px-5 py-2.5 rounded-full border border-white/10 text-xs font-semibold uppercase tracking-widest text-neutral-400 transition-all duration-300" data-filter="litoral">
-          <iconify-icon icon="lucide:droplets" class="text-xs mr-1.5 align-[-2px]"></iconify-icon>Litoral
-        </button>
-        <button class="filter-btn px-5 py-2.5 rounded-full border border-white/10 text-xs font-semibold uppercase tracking-widest text-neutral-400 transition-all duration-300" data-filter="centro">
-          <iconify-icon icon="lucide:building-2" class="text-xs mr-1.5 align-[-2px]"></iconify-icon>Centro
-        </button>
-      </div>
-
-      <!-- Counter -->
-      <div id="resultCount" class="scroll-hidden text-center mb-8">
-        <span class="text-xs text-neutral-500 uppercase tracking-widest">Mostrando <span id="countNum" class="text-white font-semibold">12</span> destinos</span>
-      </div>
-
-      <!-- GRID -->
-      <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- Las cards se inyectan via JS -->
-      </div>
-
-      <!-- No results -->
-      <div id="noResults" class="hidden no-results text-center py-20">
-        <iconify-icon icon="lucide:search-x" class="text-5xl text-neutral-700 mb-4"></iconify-icon>
-        <p class="text-neutral-500 text-sm">No hay destinos en esta categoría por el momento.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICIOS -->
-  <section id="servicios" class="relative py-24 md:py-32 border-t border-white/5">
-    <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-red-900/5 rounded-full" style="filter: blur(150px);"></div>
-    <div class="max-w-7xl mx-auto px-6 relative z-10">
-      <div class="scroll-hidden text-center mb-16">
-        <span class="text-xs font-medium tracking-[0.2em] uppercase text-red-500 mb-3 block">Lo que ofrecemos</span>
-        <h2 class="text-3xl md:text-5xl font-semibold tracking-tight mb-4">Servicios <span class="text-gradient">a tu medida</span></h2>
-        <p class="text-sm text-neutral-400 font-light max-w-lg mx-auto leading-relaxed">Nos encargamos de cada detalle para que tú solo te preocupes por disfrutar.</p>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="scroll-hidden service-card p-8 rounded-2xl border border-white/5 bg-neutral-950/50">
-          <div class="service-icon w-12 h-12 rounded-xl bg-red-500/10 flex items-center justify-center mb-6">
-            <iconify-icon icon="lucide:bus" class="text-xl text-red-500"></iconify-icon>
-          </div>
-          <h3 class="text-base font-medium tracking-tight mb-3">Traslados y Vuelos</h3>
-          <p class="text-sm text-neutral-500 font-light leading-relaxed">Movilidad interna y vuelos domésticos al mejor precio.</p>
+    <!-- COTIZADOR -->
+    <section id="cotizador" class="cotizador-section">
+        <div class="cotizador-container reveal">
+            <h3 class="cotizador-title">🧳 Armá tu viaje a medida</h3>
+            <form id="formCotizador" class="cotizador-form" onsubmit="return enviarCotizacion(event)">
+                <div class="form-group">
+                    <label>Origen</label>
+                    <select id="origen" class="form-control" required>
+                        <option value="Buenos Aires">Buenos Aires</option>
+                        <option value="Córdoba">Córdoba</option>
+                        <option value="Rosario">Rosario</option>
+                        <option value="Mendoza">Mendoza</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Destino</label>
+                    <select id="destino" class="form-control" required>
+                        <option value="Bariloche">Bariloche</option>
+                        <option value="Calafate">Calafate</option>
+                        <option value="Salta">Salta</option>
+                        <option value="Brasil">Brasil</option>
+                        <option value="Mendoza">Mendoza</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Fecha de Ida</label>
+                    <input type="date" id="fecha" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Pasajeros</label>
+                    <input type="number" id="pasajeros" class="form-control" value="2" min="1" max="10" required>
+                </div>
+                <button type="submit" class="btn-cotizar">Cotizar Ahora</button>
+            </form>
         </div>
-        <div class="scroll-hidden service-card p-8 rounded-2xl border border-white/5 bg-neutral-950/50">
-          <div class="service-icon w-12 h-12 rounded-xl bg-red-500/10 flex items-center justify-center mb-6">
-            <iconify-icon icon="lucide:hotel" class="text-xl text-red-500"></iconify-icon>
-          </div>
-          <h3 class="text-base font-medium tracking-tight mb-3">Alojamiento</h3>
-          <p class="text-sm text-neutral-500 font-light leading-relaxed">Desde hosterías patagónicas hasta hoteles boutique de lujo.</p>
-        </div>
-        <div class="scroll-hidden service-card p-8 rounded-2xl border border-white/5 bg-neutral-950/50">
-          <div class="service-icon w-12 h-12 rounded-xl bg-red-500/10 flex items-center justify-center mb-6">
-            <iconify-icon icon="lucide:compass" class="text-xl text-red-500"></iconify-icon>
-          </div>
-          <h3 class="text-base font-medium tracking-tight mb-3">Excursiones</h3>
-          <p class="text-sm text-neutral-500 font-light leading-relaxed">Trekking, safaris, navegaciones y experiencias culturales.</p>
-        </div>
-        <div class="scroll-hidden service-card p-8 rounded-2xl border border-white/5 bg-neutral-950/50">
-          <div class="service-icon w-12 h-12 rounded-xl bg-red-500/10 flex items-center justify-center mb-6">
-            <iconify-icon icon="lucide:shield-check" class="text-xl text-red-500"></iconify-icon>
-          </div>
-          <h3 class="text-base font-medium tracking-tight mb-3">Asistencia al Viajero</h3>
-          <p class="text-sm text-neutral-500 font-light leading-relaxed">Cobertura completa las 24 horas en todo el territorio nacional.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- EXPERIENCIAS -->
-  <section id="experiencias" class="relative py-24 md:py-32 border-t border-white/5">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-        <div class="scroll-hidden relative">
-          <div class="relative rounded-2xl overflow-hidden glow-red" style="height: 500px;">
-            <img src="https://picsum.photos/seed/glacier-perito-moreno-blue/800/600.jpg" alt="Glaciar Perito Moreno" class="w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
-          </div>
-          <div class="absolute -bottom-6 -right-4 md:right-8 bg-neutral-900/90 border border-white/10 rounded-xl p-5 shadow-2xl" style="backdrop-filter: blur(20px); animation: float 6s ease-in-out infinite;">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-red-500/15 flex items-center justify-center">
-                <iconify-icon icon="lucide:star" class="text-red-400 text-sm"></iconify-icon>
-              </div>
-              <div>
-                <div class="text-sm font-semibold">Perito Moreno</div>
-                <div class="text-xs text-neutral-500">Calafate · 4 noches</div>
-              </div>
-              <div class="text-lg font-semibold text-red-400 ml-3">$480</div>
+    <!-- Catálogo -->
+    <section class="section section-light">
+        <h2 class="section-title reveal">DESTINOS</h2>
+        <p class="section-subtitle reveal">Explora nuestro catálogo completo</p>
+        
+        <div class="filtros reveal">
+            <button class="filtro-btn active">TODO</button>
+            <button class="filtro-btn">VACACIONES DE INVIERNO</button>
+            <button class="filtro-btn">ESCAPADAS</button>
+            <button class="filtro-btn">FERIADOS</button>
+            <button class="filtro-btn">2027</button>
+        </div>
+
+        <div class="grid-destinos">
+            <!-- Card 1 -->
+            <div class="card reveal">
+                <div class="card-img-container">
+                    <span class="card-badge">Incluye Vuelos</span>
+                    <img src="https://images.pexels.com/photos/3354555/pexels-photo-3354555.jpeg?auto=compress&cs=tinysrgb&w=600" class="card-img" alt="Bariloche">
+                </div>
+                <div class="card-body">
+                    <div class="card-duration">🗓️ 5 Días / 4 Noches</div>
+                    <h3 class="card-title">Bariloche & Circuito Chico</h3>
+                    <p class="card-text">Incluye alojamiento centro, desayuno, traslados y excursión al Cerro Catedral y Circuito Chico.</p>
+                    <div class="card-footer">
+                        <div class="card-price">USD 650 <small>Precio por persona</small></div>
+                        <a href="https://wa.me/5491100000000?text=Hola%20Liliana,%20quiero%20info%20de%20Bariloche" class="card-btn" target="_blank">Consultar</a>
+                    </div>
+                </div>
             </div>
-          </div>
-          <div class="absolute -top-6 -left-6 w-24 h-24 border border-red-500/10 rounded-full" style="animation: spin-slow 10s linear infinite;"></div>
-        </div>
-        <div>
-          <div class="scroll-hidden">
-            <span class="text-xs font-medium tracking-[0.2em] uppercase text-red-500 mb-4 block">Experiencia exclusiva</span>
-            <h2 class="text-3xl md:text-5xl font-semibold tracking-tight mb-6 leading-[1.1]">
-              Viajes que se convierten en <span class="text-gradient">recuerdos eternos</span>
-            </h2>
-          </div>
-          <div class="scroll-hidden space-y-5 mb-10">
-            <p class="text-sm text-neutral-400 font-light leading-relaxed">En Liliana Viajes conocemos cada rincón de Argentina. No armamos paquetes genéricos: diseñamos itinerarios que se adaptan a tus sueños, tu presupuesto y tu ritmo.</p>
-            <p class="text-sm text-neutral-400 font-light leading-relaxed">Nuestro equipo recorrió personalmente cada destino que ofrecemos, desde las altas cumbres salteñas hasta las costas misioneras, garantizando recomendaciones auténticas.</p>
-          </div>
-          <div class="scroll-hidden space-y-4 mb-10">
-            <div class="flex items-start gap-4">
-              <div class="w-8 h-8 rounded-lg bg-red-500/10 flex items-center justify-center flex-shrink-0 mt-0.5"><iconify-icon icon="lucide:check" class="text-red-500 text-sm"></iconify-icon></div>
-              <div><div class="text-sm font-medium mb-1">Itinerarios 100% personalizados</div><div class="text-xs text-neutral-500 font-light">Diseñados según tus intereses y presupuesto.</div></div>
+            <!-- Card 2 -->
+            <div class="card reveal">
+                <div class="card-img-container">
+                    <span class="card-badge">Oferta</span>
+                    <img src="https://images.pexels.com/photos/2868258/pexels-photo-2868258.jpeg?auto=compress&cs=tinysrgb&w=600" class="card-img" alt="Brasil">
+                </div>
+                <div class="card-body">
+                    <div class="card-duration">🗓️ 7 Días / 6 Noches</div>
+                    <h3 class="card-title">Brasil - Buzios All Inclusive</h3>
+                    <p class="card-text">Hotel 5 estrellas frente al mar con régimen All Inclusive. Traslados privados y vuelos directos.</p>
+                    <div class="card-footer">
+                        <div class="card-price">USD 990 <small>Precio por persona</small></div>
+                        <a href="https://wa.me/5491100000000?text=Hola%20Liliana,%20quiero%20info%20de%20Brasil" class="card-btn" target="_blank">Consultar</a>
+                    </div>
+                </div>
             </div>
-            <div class="flex items-start gap-4">
-              <div class="w-8 h-8 rounded-lg bg-red-500/10 flex items-center justify-center flex-shrink-0 mt-0.5"><iconify-icon icon="lucide:check" class="text-red-500 text-sm"></iconify-icon></div>
-              <div><div class="text-sm font-medium mb-1">Soporte 24/7 durante tu viaje</div><div class="text-xs text-neutral-500 font-light">Estamos contigo en cada momento, en cualquier provincia.</div></div>
+            <!-- Card 3 -->
+            <div class="card reveal">
+                <div class="card-img-container">
+                    <span class="card-badge">Nuevo</span>
+                    <img src="https://images.pexels.com/photos/1029599/pexels-photo-1029599.jpeg?auto=compress&cs=tinysrgb&w=600" class="card-img" alt="Salta">
+                </div>
+                <div class="card-body">
+                    <div class="card-duration">🗓️ 4 Días / 3 Noches</div>
+                    <h3 class="card-title">Salta & Jujuy</h3>
+                    <p class="card-text">Recorré el Norte Argentino. Incluye excursiones a Cafayate, Cachi y la quebrada de Humahuaca.</p>
+                    <div class="card-footer">
+                        <div class="card-price">$ 410.000 <small>Precio por persona</small></div>
+                        <a href="https://wa.me/5491100000000?text=Hola%20Liliana,%20quiero%20info%20de%20Salta" class="card-btn" target="_blank">Consultar</a>
+                    </div>
+                </div>
             </div>
-            <div class="flex items-start gap-4">
-              <div class="w-8 h-8 rounded-lg bg-red-500/10 flex items-center justify-center flex-shrink-0 mt-0.5"><iconify-icon icon="lucide:check" class="text-red-500 text-sm"></iconify-icon></div>
-              <div><div class="text-sm font-medium mb-1">Mejor precio garantizado</div><div class="text-xs text-neutral-500 font-light">Si encontrás uno mejor, te igualamos la oferta.</div></div>
+        </div>
+    </section>
+
+    <!-- Ventajas -->
+    <section class="section section-gray">
+        <h2 class="section-title reveal">POR QUÉ ELEGIRNOS</h2>
+        <p class="section-subtitle reveal">Viajá sin preocupaciones con Liliana Viajes</p>
+        
+        <div class="ventajas-grid">
+            <div class="ventaja-item reveal">
+                <div class="ventaja-icon">🛠️</div>
+                <h3 class="ventaja-title">Viajes a Medida</h3>
+                <p class="ventaja-text">Diseñamos tu itinerario según tus gustos y presupuesto. Experiencias únicas e inolvidables.</p>
             </div>
-          </div>
-          <div class="scroll-hidden">
-            <a href="#contacto" class="btn-fill group inline-flex items-center gap-3 px-8 py-3.5 border border-white/10 rounded-full text-xs font-semibold uppercase tracking-[0.15em] text-white transition-all duration-300">
-              Planificar mi viaje
-              <iconify-icon icon="lucide:arrow-right" class="text-sm transition-transform duration-300 group-hover:translate-x-1"></iconify-icon>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TESTIMONIOS -->
-  <section class="relative py-24 md:py-32 border-t border-white/5">
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-red-500/3 rounded-full" style="filter: blur(150px);"></div>
-    <div class="max-w-7xl mx-auto px-6 relative z-10">
-      <div class="scroll-hidden text-center mb-16">
-        <span class="text-xs font-medium tracking-[0.2em] uppercase text-red-500 mb-3 block">Testimonios</span>
-        <h2 class="text-3xl md:text-5xl font-semibold tracking-tight mb-4">Lo que dicen nuestros <span class="text-gradient">viajeros</span></h2>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="scroll-hidden testimonial-card p-8 rounded-2xl border border-white/5 bg-neutral-950/50 flex flex-col">
-          <div class="flex items-center gap-1 mb-4">
-            <iconify-icon icon="lucide:star" class="text-red-500 text-sm"></iconify-icon>
-            <iconify-icon icon="lucide:star" class="text-red-500 text-sm"></iconify-icon>
-            <iconify-icon icon="lucide:star" class="text-red-500 text-sm"></iconify-icon>
-            <iconify-icon icon="lucide:star" class="text-red-500 text-sm"></iconify-icon>
-            <iconify-icon icon="lucide:star" class="text-red-500 text-sm"></iconify-icon>
-          </div>
-          <p class="text-sm text-neutral-300 font-light leading-relaxed flex-1 mb-6">"El viaje a Bariloche y El Bolsón fue increíble. Nos organizaron todo: la cabaña, las excursiones al Refugio Frey y hasta una visita a una cervecería artesanal. ¡Impecable!"</p>
-          <div class="flex items-center gap-3 pt-4 border-t border-white/5">
-            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-red-500/30 to-red-900/30 flex items-center justify-center text-sm font-semibold">LM</div>
-            <div><div class="text-sm font-medium">Laura y Marcos</div><div class="text-xs text-neutral-500">Bariloche, Río Negro</div></div>
-          </div>
-        </div>
-        <div class="scroll-hidden testimonial-card p-8 rounded-2xl border border-white/5 bg-neutral-950/50 flex flex-col">
-          <div class="flex items-center gap-1 mb-4">
-            <iconify-icon icon="lucide:star" class="text-red-500 text-sm"></iconify-icon>
-            <iconify-icon icon="lucide:star" class="text-red-500 text-sm"></iconify-icon>
-            <iconify-icon icon="lucide:star" class="text-red-500 text-sm"></iconify-icon>
-            <iconify-icon icon="lucide:star" class="text-red-500 text-sm"></iconify-icon>
-            <iconify-icon icon="lucide:star" class="text-red-500 text-sm"></iconify-icon>
-          </div>
-          <p class="text-sm text-neutral-300 font-light leading-relaxed flex-1 mb-6">"Las Cataratas me dejaron sin palabras. Liliana nos consiguió los paseos superior e inferior con guía privado y el alojamiento frente al río. Una experiencia única."</p>
-          <div class="flex items-center gap-3 pt-4 border-t border-white/5">
-            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-red-500/30 to-red-900/30 flex items-center justify-center text-sm font-semibold">RP</div>
-            <div><div class="text-sm font-medium">Roberto Pereyra</div><div class="text-xs text-neutral-500">Iguazú, Misiones</div></div>
-          </div>
-        </div>
-        <div class="scroll-hidden testimonial-card p-8 rounded-2xl border border-white/5 bg-neutral-950/50 flex flex-col">
-          <div class="flex items-center gap-1 mb-4">
-            <iconify-icon icon="lucide:star" class="text-red-500 text-sm"></iconify-icon>
-            <iconify-icon icon="lucide:star" class="text-red-500 text-sm"></iconify-icon>
-            <iconify-icon icon="lucide:star" class="text-red-500 text-sm"></iconify-icon>
-            <iconify-icon icon="lucide:star" class="text-red-500 text-sm"></iconify-icon>
-            <iconify-icon icon="lucide:star" class="text-red-500 text-sm"></iconify-icon>
-          </div>
-          <p class="text-sm text-neutral-300 font-light leading-relaxed flex-1 mb-6">"La ruta del vino en Mendoza fue perfecta. Visitamos bodegas increíbles, comimos de maravilla y el alojamiento en un finca era soñado. Repetiría sin dudar."</p>
-          <div class="flex items-center gap-3 pt-4 border-t border-white/5">
-            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-red-500/30 to-red-900/30 flex items-center justify-center text-sm font-semibold">AF</div>
-            <div><div class="text-sm font-medium">Andrea Fernández</div><div class="text-xs text-neutral-500">Mendoza</div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- NOSOTROS -->
-  <section id="nosotros" class="relative py-24 md:py-32 border-t border-white/5">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-        <div class="order-2 lg:order-1">
-          <div class="scroll-hidden">
-            <span class="text-xs font-medium tracking-[0.2em] uppercase text-red-500 mb-4 block">Sobre nosotros</span>
-            <h2 class="text-3xl md:text-5xl font-semibold tracking-tight mb-6 leading-[1.1]">Recorriendo Argentina desde <span class="text-gradient">2013</span></h2>
-          </div>
-          <div class="scroll-hidden space-y-4 mb-8">
-            <p class="text-sm text-neutral-400 font-light leading-relaxed">Liliana Viajes nació de la pasión por mostrar al mundo lo mejor de Argentina. Lo que empezó como recomendaciones a amigos se convirtió en una agencia referente en turismo nacional.</p>
-            <p class="text-sm text-neutral-400 font-light leading-relaxed">Hoy, nuestro equipo de 20 especialistas conoce cada provincia. Trabajamos con un único objetivo: que cada viaje sea la mejor experiencia de tu vida.</p>
-          </div>
-          <div class="scroll-hidden grid grid-cols-2 gap-6 mb-8">
-            <div class="p-5 rounded-xl border border-white/5 bg-neutral-950/50">
-              <div class="text-2xl font-semibold tracking-tight text-gradient mb-1">98%</div>
-              <div class="text-xs text-neutral-500">Satisfacción</div>
+            <div class="ventaja-item reveal">
+                <div class="ventaja-icon">⏱️</div>
+                <h3 class="ventaja-title">Atención 24/7</h3>
+                <p class="ventaja-text">Estamos disponibles antes, durante y después de tu viaje para resolver cualquier duda o inconveniente.</p>
             </div>
-            <div class="p-5 rounded-xl border border-white/5 bg-neutral-950/50">
-              <div class="text-2xl font-semibold tracking-tight text-gradient mb-1">20</div>
-              <div class="text-xs text-neutral-500">Especialistas</div>
+            <div class="ventaja-item reveal">
+                <div class="ventaja-icon">💳</div>
+                <h3 class="ventaja-title">Cuotas Sin Interés</h3>
+                <p class="ventaja-text">Pagá tus vacaciones en cómodas cuotas con todas las tarjetas de crédito y financiación propia.</p>
             </div>
-            <div class="p-5 rounded-xl border border-white/5 bg-neutral-950/50">
-              <div class="text-2xl font-semibold tracking-tight text-gradient mb-1">23</div>
-              <div class="text-xs text-neutral-500">Provincias</div>
+            <div class="ventaja-item reveal">
+                <div class="ventaja-icon">🏆</div>
+                <h3 class="ventaja-title">Experiencia Comprobada</h3>
+                <p class="ventaja-text">Más de 15 años creando viajeros felices. Destinos nacionales e internacionales garantizados.</p>
             </div>
-            <div class="p-5 rounded-xl border border-white/5 bg-neutral-950/50">
-              <div class="text-2xl font-semibold tracking-tight text-gradient mb-1">0</div>
-              <div class="text-xs text-neutral-500">Quejas sin resolver</div>
+        </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section class="section section-light">
+        <h2 class="section-title reveal">OPINIONES DE VIAJEROS</h2>
+        <p class="section-subtitle reveal">Lo que dicen nuestros clientes</p>
+        
+        <div class="testimonios-grid">
+            <div class="testimonio-card reveal">
+                <div class="testimonio-stars">★★★★★</div>
+                <p class="testimonio-text">Un servicio impecable. Liliana nos ayudó a armar el viaje a Bariloche perfecto para ir con niños. Todo salió según lo pactado.</p>
+                <div class="testimonio-author">
+                    <div class="author-avatar">M</div>
+                    <div>
+                        <div class="author-name">María Gómez</div>
+                        <div class="author-trip">Viajó a Bariloche</div>
+                    </div>
+                </div>
             </div>
-          </div>
-        </div>
-        <div class="order-1 lg:order-2 scroll-hidden relative">
-          <div class="grid grid-cols-2 gap-3">
-            <div class="space-y-3">
-              <div class="rounded-2xl overflow-hidden" style="height: 240px;">
-                <img src="https://picsum.photos/seed/argentina-nature-landscape/400/350.jpg" alt="Paisaje argentino" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
-              </div>
-              <div class="rounded-2xl overflow-hidden" style="height: 180px;">
-                <img src="https://picsum.photos/seed/travel-planning-notebook/400/280.jpg" alt="Planificación" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
-              </div>
+            <div class="testimonio-card reveal">
+                <div class="testimonio-stars">★★★★★</div>
+                <p class="testimonio-text">Excelente atención de principio a fin. Las excursiones en Salta fueron espectaculares. Volveré a contratarlos seguro.</p>
+                <div class="testimonio-author">
+                    <div class="author-avatar">J</div>
+                    <div>
+                        <div class="author-name">Javier Pérez</div>
+                        <div class="author-trip">Viajó a Salta y Jujuy</div>
+                    </div>
+                </div>
             </div>
-            <div class="space-y-3 pt-8">
-              <div class="rounded-2xl overflow-hidden" style="height: 180px;">
-                <img src="https://picsum.photos/seed/happy-couple-traveling/400/280.jpg" alt="Viajeros felices" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
-              </div>
-              <div class="rounded-2xl overflow-hidden" style="height: 240px;">
-                <img src="https://picsum.photos/seed/argentina-flag-sky/400/350.jpg" alt="Argentina" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
-              </div>
+            <div class="testimonio-card reveal">
+                <div class="testimonio-stars">★★★★★</div>
+                <p class="testimonio-text">La mejor agencia. Me consiguieron un hotel increíble en Brasil a un precio inmejorable y con cuotas. Súper recomendables.</p>
+                <div class="testimonio-author">
+                    <div class="author-avatar">C</div>
+                    <div>
+                        <div class="author-name">Carla Suárez</div>
+                        <div class="author-trip">Viajó a Brasil</div>
+                    </div>
+                </div>
             </div>
-          </div>
-          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full bg-[#0a0a0a] border-2 border-red-500/30 flex flex-col items-center justify-center z-10 shadow-2xl">
-            <span class="text-xl font-bold text-gradient">12+</span>
-            <span class="text-[9px] uppercase tracking-widest text-neutral-500">Años</span>
-          </div>
         </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CTA / CONTACTO -->
-  <section id="contacto" class="relative py-24 md:py-32 border-t border-white/5 overflow-hidden">
-    <div class="absolute inset-0">
-      <img src="https://picsum.photos/seed/sunset-mountain-argentina/1920/800.jpg" alt="" class="w-full h-full object-cover opacity-15" />
-      <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/95 to-[#050505]/80"></div>
-    </div>
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-red-500/5 rounded-full" style="filter: blur(150px);"></div>
-    <div class="max-w-4xl mx-auto px-6 relative z-10">
-      <div class="scroll-hidden text-center mb-12">
-        <span class="text-xs font-medium tracking-[0.2em] uppercase text-red-500 mb-4 block">¿Listo para viajar?</span>
-        <h2 class="text-3xl md:text-5xl lg:text-6xl font-semibold tracking-tight mb-4 leading-[1.1]">Tu próxima aventura <span class="text-gradient">comienza aquí</span></h2>
-        <p class="text-sm text-neutral-400 font-light max-w-lg mx-auto leading-relaxed">Contanos a qué destino querés ir y te armamos un plan perfecto en menos de 24 horas.</p>
-      </div>
-      <div class="scroll-hidden max-w-xl mx-auto">
-        <form id="contactForm" class="space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="text-[11px] uppercase tracking-widest text-neutral-500 mb-2 block">Nombre</label>
-              <input type="text" placeholder="Tu nombre" class="w-full px-4 py-3.5 rounded-xl bg-neutral-950 border border-white/10 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-red-500/40 transition-colors" required />
+    <!-- Preguntas Frecuentes -->
+    <section class="section section-gray">
+        <h2 class="section-title reveal">PREGUNTAS FRECUENTES</h2>
+        <p class="section-subtitle reveal">Resolvemos tus dudas</p>
+        
+        <div class="faq-container reveal">
+            <div class="faq-item">
+                <div class="faq-question">¿Cómo puedo reservar un paquete de viajes? <i>▼</i></div>
+                <div class="faq-answer">Puedes reservar a través de nuestro formulario de cotización, enviándonos un WhatsApp o llamando por teléfono. Te pediremos tus datos y un depósito inicial para confirmar la reserva.</div>
             </div>
-            <div>
-              <label class="text-[11px] uppercase tracking-widest text-neutral-500 mb-2 block">Teléfono</label>
-              <input type="tel" placeholder="+54 11 1234 5678" class="w-full px-4 py-3.5 rounded-xl bg-neutral-950 border border-white/10 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-red-500/40 transition-colors" />
+            <div class="faq-item">
+                <div class="faq-question">¿Ofrecen planes de pago en cuotas? <i>▼</i></div>
+                <div class="faq-answer">Sí, contamos con financiación en cuotas con todas las tarjetas de crédito y opciones de pago personalizado en pesos o dólares.</div>
             </div>
-          </div>
-          <div>
-            <label class="text-[11px] uppercase tracking-widest text-neutral-500 mb-2 block">Email</label>
-            <input type="email" placeholder="tu@email.com" class="w-full px-4 py-3.5 rounded-xl bg-neutral-950 border border-white/10 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-red-500/40 transition-colors" required />
-          </div>
-          <div>
-            <label class="text-[11px] uppercase tracking-widest text-neutral-500 mb-2 block">Destino de interés</label>
-            <select class="w-full px-4 py-3.5 rounded-xl bg-neutral-950 border border-white/10 text-sm text-neutral-400 focus:outline-none focus:border-red-500/40 transition-colors appearance-none cursor-pointer" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 fill=%22%23666%22 viewBox=%220 0 16 16%22><path d=%22M4 6l4 4 4-4%22 stroke=%22%23666%22 stroke-width=%221.5%22 fill=%22none%22/></svg>'); background-repeat: no-repeat; background-position: right 16px center;">
-              <option value="">Seleccioná un destino</option>
-              <option>Bariloche, Río Negro</option>
-              <option>Calafate, Santa Cruz</option>
-              <option>Ushuaia, Tierra del Fuego</option>
-              <option>El Chaltén, Santa Cruz</option>
-              <option>Iguazú, Misiones</option>
-              <option>Salta, Salta</option>
-              <option>Quebrada de Humahuaca, Jujuy</option>
-              <option>Mendoza, Mendoza</option>
-              <option>Buenos Aires, CABA</option>
-              <option>Córdoba, Córdoba</option>
-              <option>Mar del Plata, Buenos Aires</option>
-              <option>Puerto Madryn, Chubut</option>
-              <option>Otro destino</option>
-            </select>
-          </div>
-          <div>
-            <label class="text-[11px] uppercase tracking-widest text-neutral-500 mb-2 block">Contanos sobre tu viaje ideal</label>
-            <textarea rows="4" placeholder="¿Cuándo querés viajar? ¿Cuántas personas? ¿Qué tipo de experiencia buscás?" class="w-full px-4 py-3.5 rounded-xl bg-neutral-950 border border-white/10 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-red-500/40 transition-colors resize-none"></textarea>
-          </div>
-          <button type="submit" class="w-full py-4 rounded-xl bg-red-500 hover:bg-red-600 text-white text-xs font-semibold uppercase tracking-[0.15em] transition-colors duration-300 flex items-center justify-center gap-2">
-            <iconify-icon icon="lucide:send" class="text-sm"></iconify-icon> Enviar solicitud
-          </button>
-        </form>
-        <div id="formSuccess" class="hidden text-center py-12">
-          <div class="w-16 h-16 rounded-full bg-red-500/10 flex items-center justify-center mx-auto mb-4"><iconify-icon icon="lucide:check-circle" class="text-3xl text-red-500"></iconify-icon></div>
-          <h3 class="text-xl font-semibold tracking-tight mb-2">¡Solicitud enviada!</h3>
-          <p class="text-sm text-neutral-400 font-light">Te contactamos en menos de 24 horas con tu plan personalizado.</p>
-        </div>
-      </div>
-      <div class="scroll-hidden flex flex-wrap items-center justify-center gap-6 mt-12 pt-8 border-t border-white/5">
-        <div class="flex items-center gap-2 text-xs text-neutral-500"><iconify-icon icon="lucide:shield-check" class="text-red-500/60"></iconify-icon> Pagos seguros</div>
-        <div class="flex items-center gap-2 text-xs text-neutral-500"><iconify-icon icon="lucide:clock" class="text-red-500/60"></iconify-icon> Respuesta en 24h</div>
-        <div class="flex items-center gap-2 text-xs text-neutral-500"><iconify-icon icon="lucide:credit-card" class="text-red-500/60"></iconify-icon> Cuotas sin interés</div>
-        <div class="flex items-center gap-2 text-xs text-neutral-500"><iconify-icon icon="lucide:refresh-cw" class="text-red-500/60"></iconify-icon> Cancelación flexible</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="border-t border-white/5 pt-16 pb-8">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-16">
-        <div class="md:col-span-1">
-          <a href="#" class="flex items-center gap-2.5 mb-5">
-            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-red-500 to-red-700 flex items-center justify-center"><iconify-icon icon="lucide:plane" class="text-white text-sm"></iconify-icon></div>
-            <span class="text-base font-semibold tracking-tight">Liliana <span class="text-red-500">Viajes</span></span>
-          </a>
-          <p class="text-xs text-neutral-500 font-light leading-relaxed mb-5">Tu agencia de viajes por Argentina. Diseñamos experiencias inolvidables desde 2013.</p>
-          <div class="flex items-center gap-3">
-            <a href="#" class="w-9 h-9 rounded-lg border border-white/5 flex items-center justify-center text-neutral-500 hover:text-red-500 hover:border-red-500/30 transition-all duration-300"><iconify-icon icon="lucide:instagram" class="text-sm"></iconify-icon></a>
-            <a href="#" class="w-9 h-9 rounded-lg border border-white/5 flex items-center justify-center text-neutral-500 hover:text-red-500 hover:border-red-500/30 transition-all duration-300"><iconify-icon icon="lucide:facebook" class="text-sm"></iconify-icon></a>
-            <a href="#" class="w-9 h-9 rounded-lg border border-white/5 flex items-center justify-center text-neutral-500 hover:text-red-500 hover:border-red-500/30 transition-all duration-300"><iconify-icon icon="lucide:twitter" class="text-sm"></iconify-icon></a>
-            <a href="#" class="w-9 h-9 rounded-lg border border-white/5 flex items-center justify-center text-neutral-500 hover:text-red-500 hover:border-red-500/30 transition-all duration-300"><iconify-icon icon="lucide:youtube" class="text-sm"></iconify-icon></a>
-          </div>
-        </div>
-        <div>
-          <h4 class="text-xs font-semibold uppercase tracking-widest text-neutral-400 mb-5">Destinos</h4>
-          <ul class="space-y-3">
-            <li><a href="#" class="text-sm text-neutral-500 hover:text-red-500 transition-colors font-light">Bariloche</a></li>
-            <li><a href="#" class="text-sm text-neutral-500 hover:text-red-500 transition-colors font-light">Calafate</a></li>
-            <li><a href="#" class="text-sm text-neutral-500 hover:text-red-500 transition-colors font-light">Iguazú</a></li>
-            <li><a href="#" class="text-sm text-neutral-500 hover:text-red-500 transition-colors font-light">Mendoza</a></li>
-            <li><a href="#" class="text-sm text-neutral-500 hover:text-red-500 transition-colors font-light">Salta</a></li>
-            <li><a href="#" class="text-sm text-neutral-500 hover:text-red-500 transition-colors font-light">Ushuaia</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="text-xs font-semibold uppercase tracking-widest text-neutral-400 mb-5">Servicios</h4>
-          <ul class="space-y-3">
-            <li><a href="#" class="text-sm text-neutral-500 hover:text-red-500 transition-colors font-light">Paquetes</a></li>
-            <li><a href="#" class="text-sm text-neutral-500 hover:text-red-500 transition-colors font-light">Excursiones</a></li>
-            <li><a href="#" class="text-sm text-neutral-500 hover:text-red-500 transition-colors font-light">Alojamiento</a></li>
-            <li><a href="#" class="text-sm text-neutral-500 hover:text-red-500 transition-colors font-light">Traslados</a></li>
-            <li><a href="#" class="text-sm text-neutral-500 hover:text-red-500 transition-colors font-light">Asistencia</a></li>
-            <li><a href="#" class="text-sm text-neutral-500 hover:text-red-500 transition-colors font-light">Viajes corporativos</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="text-xs font-semibold uppercase tracking-widest text-neutral-400 mb-5">Contacto</h4>
-          <ul class="space-y-4">
-            <li class="flex items-start gap-3"><iconify-icon icon="lucide:map-pin" class="text-red-500/50 text-sm mt-0.5"></iconify-icon><span class="text-sm text-neutral-500 font-light">Av. Corrientes 1234, CABA, Argentina</span></li>
-            <li class="flex items-center gap-3"><iconify-icon icon="lucide:phone" class="text-red-500/50 text-sm"></iconify-icon><span class="text-sm text-neutral-500 font-light">+54 11 5555 1234</span></li>
-            <li class="flex items-center gap-3"><iconify-icon icon="lucide:mail" class="text-red-500/50 text-sm"></iconify-icon><span class="text-sm text-neutral-500 font-light">info@lilianaviajes.com.ar</span></li>
-            <li class="flex items-center gap-3"><iconify-icon icon="lucide:clock" class="text-red-500/50 text-sm"></iconify-icon><span class="text-sm text-neutral-500 font-light">Lun-Vie 9:00 - 19:00</span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4">
-        <p class="text-xs text-neutral-600 font-light">© 2025 Liliana Viajes. Todos los derechos reservados.</p>
-        <div class="flex items-center gap-6">
-          <a href="#" class="text-xs text-neutral-600 hover:text-neutral-400 transition-colors font-light">Aviso de privacidad</a>
-          <a href="#" class="text-xs text-neutral-600 hover:text-neutral-400 transition-colors font-light">Términos y condiciones</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- WHATSAPP -->
-  <a href="https://wa.me/5491155551234" target="_blank" class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-green-500 hover:bg-green-600 flex items-center justify-center shadow-2xl shadow-green-500/20 transition-all duration-300 hover:scale-110 group">
-    <iconify-icon icon="lucide:message-circle" class="text-white text-2xl"></iconify-icon>
-    <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-red-500 flex items-center justify-center">
-      <span class="w-2 h-2 rounded-full bg-red-500 animate-ping absolute"></span>
-      <span class="w-2 h-2 rounded-full bg-red-500 relative"></span>
-    </span>
-  </a>
-
-  <script>
-    // ===== DATOS DEL CATÁLOGO =====
-    const destinations = [
-      { id: 1, name: 'Bariloche', province: 'Río Negro', region: 'patagonia', nights: 5, type: 'Aventura & Naturaleza', price: 185000, badge: 'Popular', badgeColor: 'red', img: 'https://picsum.photos/seed/bariloche-lake-mountains/600/400.jpg', desc: 'Lagos cristalinos, montañas nevadas y la mejor chocolate artesanal del país.' },
-      { id: 2, name: 'Calafate', province: 'Santa Cruz', region: 'patagonia', nights: 4, type: 'Naturaleza', price: 210000, badge: 'Imperdible', badgeColor: 'red', img: 'https://picsum.photos/seed/calafate-glacier-blue/600/400.jpg', desc: 'Puerta de entrada al Glaciar Perito Moreno, uno de los maravillas naturales del mundo.' },
-      { id: 3, name: 'Ushuaia', province: 'Tierra del Fuego', region: 'patagonia', nights: 4, type: 'Aventura', price: 195000, badge: 'Fin del Mundo', badgeColor: 'blue', img: 'https://picsum.photos/seed/ushuaia-end-world-snow/600/400.jpg', desc: 'La ciudad más austral del mundo. Canales, montañas y una naturaleza indomable.' },
-      { id: 4, name: 'El Chaltén', province: 'Santa Cruz', region: 'patagonia', nights: 3, type: 'Trekking', price: 155000, badge: 'Nuevo', badgeColor: 'red', img: 'https://picsum.photos/seed/chalten-fitz-roy-peaks/600/400.jpg', desc: 'Capital nacional del trekking. Senderos al Fitz Roy y al Cerro Torre inolvidables.' },
-      { id: 5, name: 'Puerto Madryn', province: 'Chubut', region: 'patagonia', nights: 3, type: 'Fauna', price: 130000, badge: '', badgeColor: '', img: 'https://picsum.photos/seed/puerto-madryn-whales-sea/600/400.jpg', desc: 'Ballenas francas, pingüinos, lobos marinos y la Península Valdés declarada Patrimonio de la Humanidad.' },
-      { id: 6, name: 'Cataratas del Iguazú', province: 'Misiones', region: 'litoral', nights: 3, type: 'Naturaleza', price: 175000, badge: 'Patrimonio UNESCO', badgeColor: 'red', img: 'https://picsum.photos/seed/iguazu-falls-water-tropical/600/400.jpg', desc: '275 saltos de agua en medio de la selva misionera. Una de las 7 Maravillas Naturales.' },
-      { id: 7, name: 'Salta', province: 'Salta', region: 'norte', nights: 5, type: 'Cultural', price: 160000, badge: '', badgeColor: '', img: 'https://picsum.photos/seed/salta-colorful-mountains/600/400.jpg', desc: 'La linda. Cerros de siete colores, tren a las nubes y la mejor gastronomía norteña.' },
-      { id: 8, name: 'Quebrada de Humahuaca', province: 'Jujuy', region: 'norte', nights: 3, type: 'Cultural & Paisaje', price: 140000, badge: 'Patrimonio UNESCO', badgeColor: 'red', img: 'https://picsum.photos/seed/humahuaca-hill-colors-arg/600/400.jpg', desc: '14 colores de montañas, pueblos coloniales y la Serranía del Hornocal te dejan sin aliento.' },
-      { id: 9, name: 'Mendoza', province: 'Mendoza', region: 'cuyo', nights: 4, type: 'Gastronomía & Vino', price: 170000, badge: 'Popular', badgeColor: 'red', img: 'https://picsum.photos/seed/mendoza-vineyard-andes/600/400.jpg', desc: 'Ruta del vino, bodegas boutique, el Aconcagua y la mejor gastronomía andina.' },
-      { id: 10, name: 'Buenos Aires', province: 'CABA', region: 'centro', nights: 4, type: 'Urbano & Cultural', price: 120000, badge: '', badgeColor: '', img: 'https://picsum.photos/seed/buenos-aires-city-night/600/400.jpg', desc: 'Tango, gastronomía de primer nivel, barrios con personalidad y una vida cultural inagotable.' },
-      { id: 11, name: 'Córdoba', province: 'Córdoba', region: 'centro', nights: 3, type: 'Naturaleza & Cultura', price: 95000, badge: 'Económico', badgeColor: 'green', img: 'https://picsum.photos/seed/cordoba-hills-argentina/600/400.jpg', desc: 'Sierras, pueblos serranos, las estancias y una noche cultural que no para.' },
-      { id: 12, name: 'Mar del Plata', province: 'Buenos Aires', region: 'centro', nights: 3, type: 'Playa & Relax', price: 85000, badge: 'Verano', badgeColor: 'blue', img: 'https://picsum.photos/seed/mar-del-plata-beach-coast/600/400.jpg', desc: 'La felicidad. Playas extensas, puerto, vida nocturna y los mejores mariscos del Atlántico.' },
-    ];
-
-    // ===== RENDER CATALOG =====
-    const grid = document.getElementById('catalogGrid');
-    const countNum = document.getElementById('countNum');
-    const noResults = document.getElementById('noResults');
-
-    function formatPrice(n) {
-      return new Intl.NumberFormat('es-AR').format(n);
-    }
-
-    function renderCards(filter = 'todos') {
-      const filtered = filter === 'todos' ? destinations : destinations.filter(d => d.region === filter);
-
-      // Hide current cards
-      const currentCards = grid.querySelectorAll('.catalog-card');
-      currentCards.forEach(c => c.classList.add('hiding'));
-
-      setTimeout(() => {
-        grid.innerHTML = '';
-
-        if (filtered.length === 0) {
-          noResults.classList.remove('hidden');
-          countNum.textContent = '0';
-          return;
-        }
-
-        noResults.classList.add('hidden');
-        countNum.textContent = filtered.length;
-
-        filtered.forEach((dest, i) => {
-          const badgeHTML = dest.badge
-            ? `<span class="px-2.5 py-1 rounded-full ${dest.badgeColor === 'red' ? 'bg-red-500/15 border-red-500/20 text-red-400' : dest.badgeColor === 'blue' ? 'bg-blue-500/15 border-blue-500/20 text-blue-400' : 'bg-green-500/15 border-green-500/20 text-green-400'} border text-[10px] font-semibold uppercase tracking-widest">${dest.badge}</span>`
-            : '';
-
-          const card = document.createElement('div');
-          card.className = 'catalog-card dest-card relative rounded-2xl overflow-hidden cursor-pointer group';
-          card.style.height = '320px';
-          card.style.animationDelay = `${i * 0.07}s`;
-
-          card.innerHTML = `
-            <img src="${dest.img}" alt="${dest.name}, ${dest.province}" class="dest-img absolute inset-0 w-full h-full object-cover" loading="lazy" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
-            <div class="dest-overlay absolute inset-0 bg-red-500/8"></div>
-            <div class="absolute top-4 left-4 flex items-center gap-2">${badgeHTML}<span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] font-semibold uppercase tracking-widest text-neutral-400">${dest.province}</span></div>
-            <div class="price-tag absolute top-4 right-4 px-3 py-1.5 rounded-lg text-xs font-semibold">$${formatPrice(dest.price)}</div>
-            <div class="absolute bottom-0 left-0 right-0 p-6">
-              <div class="text-[10px] uppercase tracking-widest text-red-400/80 mb-1.5">${dest.type}</div>
-              <h3 class="text-xl font-semibold tracking-tight mb-1.5">${dest.name}</h3>
-              <p class="text-xs text-neutral-400 font-light leading-relaxed mb-3 line-clamp-2">${dest.desc}</p>
-              <div class="flex items-center justify-between">
-                <span class="text-xs text-neutral-500 flex items-center gap-1.5"><iconify-icon icon="lucide:moon" class="text-red-500/50"></iconify-icon>${dest.nights} noches</span>
-                <span class="dest-cta text-xs font-semibold text-red-400 flex items-center gap-1">Ver detalles <iconify-icon icon="lucide:arrow-right" class="text-xs"></iconify-icon></span>
-              </div>
+            <div class="faq-item">
+                <div class="faq-question">¿Qué pasa si necesito cancelar mi viaje? <i>▼</i></div>
+                <div class="faq-answer">Contamos con políticas de cancelación flexibles dependiendo del destino y la anticipación. Te recomendamos contratar un seguro de viaje para cubrir imprevistos.</div>
             </div>
-          `;
+        </div>
+    </section>
 
-          grid.appendChild(card);
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">✈️ Liliana Viajes</div>
+        <div class="footer-contact">
+            📍 Av. Corrientes 1234, CABA<br>
+            📞 +54 11 1234-5678<br>
+            ✉️ viajes@liliana.com<br>
+            📷 @LilianaViajes
+        </div>
+        <div class="footer-copy">© 2026 Liliana Viajes. Todos los derechos reservados.</div>
+    </footer>
+
+    <!-- WhatsApp Flotante -->
+    <a href="https://wa.me/5491100000000?text=Hola%20Liliana,%20quiero%20consultar%20por%20un%20viaje" class="whatsapp-float" target="_blank" title="Escríbenos por WhatsApp">💬</a>
+
+    <!-- JavaScript -->
+    <script>
+        // Scroll Reveal
+        window.addEventListener('scroll', () => {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(reveal => {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) { reveal.classList.add('active'); }
+            });
         });
-      }, currentCards.length > 0 ? 250 : 0);
-    }
 
-    // Initial render
-    renderCards();
+        // Filtros (Visual)
+        const filterBtns = document.querySelectorAll('.filtro-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
 
-    // ===== FILTER BUTTONS =====
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        renderCards(btn.dataset.filter);
-      });
-    });
+        // FAQ Acordeón
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                item.classList.toggle('active');
+            });
+        });
 
-    // ===== PARTICLES =====
-    const canvas = document.getElementById('particles');
-    const ctx = canvas.getContext('2d');
-    let particles = [];
-    const PARTICLE_COUNT = 50;
-    const CONNECTION_DIST = 100;
+        // FUNCIÓN COTIZADOR WHATSAPP
+        function enviarCotizacion(event) {
+            event.preventDefault(); // Evita que se recargue la página
+            
+            // Captura los valores del formulario
+            const origen = document.getElementById('origen').value;
+            const destino = document.getElementById('destino').value;
+            const fecha = document.getElementById('fecha').value;
+            const pasajeros = document.getElementById('pasajeros').value;
 
-    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
+            // Formatea la fecha para que sea más legible (opcional)
+            const fechaFormateada = new Date(fecha).toLocaleDateString('es-AR');
 
-    class Particle {
-      constructor() { this.reset(); }
-      reset() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height + canvas.height;
-        this.size = Math.random() * 2 + 0.5;
-        this.alpha = Math.random() * 0.4 + 0.05;
-        this.vx = (Math.random() - 0.5) * 0.4;
-        this.vy = -Math.random() * 1.2 - 0.15;
-      }
-      update() {
-        this.x += this.vx;
-        this.y += this.vy;
-        if (this.y < -10 || this.x < -10 || this.x > canvas.width + 10) this.reset();
-      }
-      draw() {
-        ctx.save();
-        ctx.globalAlpha = this.alpha;
-        ctx.shadowBlur = 12;
-        ctx.shadowColor = 'rgba(220,38,38,0.4)';
-        ctx.fillStyle = `rgba(239,68,68,${this.alpha})`;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-    }
-
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
-      const p = new Particle();
-      p.y = Math.random() * canvas.height;
-      particles.push(p);
-    }
-
-    function animateParticles() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (let i = 0; i < particles.length; i++) {
-        particles[i].update();
-        particles[i].draw();
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < CONNECTION_DIST) {
-            ctx.strokeStyle = `rgba(239,68,68,${0.08 * (1 - dist / CONNECTION_DIST)})`;
-            ctx.lineWidth = 0.5;
-            ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.stroke();
-          }
+            // Arma el mensaje de WhatsApp
+            const mensaje = `¡Hola Liliana Viajes! 👋 Quiero solicitar una cotización:\n\n📍 *Origen:* ${origen}\n🗺️ *Destino:* ${destino}\n📅 *Fecha de Ida:* ${fechaFormateada}\n👥 *Pasajeros:* ${pasajeros}\n\n¡Quedo a la espera!`;
+            
+            // Número de WhatsApp (ACORDATE DE CAMBIAR EL 5491100000000 POR EL REAL)
+            const numeroWhatsApp = "5491100000000"; 
+            
+            // Crea la URL de WhatsApp y abre la ventana
+            const urlWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensaje)}`;
+            window.open(urlWhatsApp, '_blank');
+            
+            return false;
         }
-      }
-      requestAnimationFrame(animateParticles);
-    }
-    animateParticles();
-
-    // ===== SCROLL ANIMATIONS =====
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry, index) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => {
-            entry.target.classList.remove('scroll-hidden');
-            entry.target.classList.add('scroll-visible');
-          }, index * 80);
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-    document.querySelectorAll('.scroll-hidden').forEach(el => observer.observe(el));
-
-    // ===== NAVBAR SCROLL =====
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 100) {
-        navbar.style.background = 'rgba(5,5,5,0.85)';
-        navbar.style.borderBottom = '1px solid rgba(255,255,255,0.05)';
-      } else {
-        navbar.style.background = 'rgba(5,5,5,0.6)';
-        navbar.style.borderBottom = 'none';
-      }
-    });
-
-    // ===== MOBILE MENU =====
-    const menuBtn = document.getElementById('menuBtn');
-    const closeMenuBtn = document.getElementById('closeMenu');
-    const mobileMenu = document.getElementById('mobileMenu');
-
-    menuBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
-    closeMenuBtn.addEventListener('click', () => mobileMenu.classList.remove('open'));
-    document.querySelectorAll('.mobile-link').forEach(link => {
-      link.addEventListener('click', () => mobileMenu.classList.remove('open'));
-    });
-
-    // ===== SMOOTH SCROLL =====
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
-
-    // ===== FORM =====
-    const form = document.getElementById('contactForm');
-    const success = document.getElementById('formSuccess');
-
-    form.addEventListener('submit', function(e) {
-      e.preventDefault();
-      const btn = this.querySelector('button[type="submit"]');
-      btn.innerHTML = '<iconify-icon icon="lucide:loader-2" class="text-sm animate-spin"></iconify-icon> Enviando...';
-      btn.disabled = true;
-      setTimeout(() => {
-        form.classList.add('hidden');
-        success.classList.remove('hidden');
-        success.style.animation = 'reveal 0.6s ease forwards';
-      }, 1500);
-    });
-
-    // ===== COUNTER ANIMATION =====
-    function animateCounters() {
-      document.querySelectorAll('.stat-number').forEach(stat => {
-        const text = stat.textContent;
-        const hasK = text.includes('K');
-        const hasPlus = text.includes('+');
-        const hasDot = text.includes('.');
-        let num = parseFloat(text.replace(/[^0-9.]/g, ''));
-        let suffix = text.replace(/[0-9.]/g, '');
-        const duration = 2000;
-        const startTime = performance.now();
-
-        function tick(now) {
-          const elapsed = now - startTime;
-          const progress = Math.min(elapsed / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          const current = num * eased;
-          stat.textContent = (hasDot ? current.toFixed(1) : Math.floor(current)) + suffix;
-          if (progress < 1) requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-      });
-    }
-
-    const heroObserver = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting) {
-        setTimeout(animateCounters, 800);
-        heroObserver.disconnect();
-      }
-    });
-    heroObserver.observe(document.querySelector('.stat-number'));
-  </script>
+    </script>
 </body>
 </html>
